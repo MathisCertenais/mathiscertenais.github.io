@@ -1,30 +1,30 @@
 import { useLanguage } from '../language/LanguageProvider'
 
 export function NotFoundPage() {
-  const { localeHref } = useLanguage()
+  const { localeHref, strings } = useLanguage()
 
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="not-found-page">
         <p className="section-label">404</p>
-        <h1>Page not found</h1>
-        <p>The page you&apos;re looking for doesn&apos;t exist or has been moved.</p>
+        <h1>{strings.pages.notFoundTitle}</h1>
+        <p>{strings.pages.notFoundText}</p>
         <a className="button button--primary" href={localeHref('/')}>
-          Back to home
+          {strings.pages.backHome}
         </a>
-        <nav aria-label="Suggested pages">
-          <span>Or jump to:</span>
+        <nav aria-label={strings.pages.suggestedPages}>
+          <span>{strings.pages.orJumpTo}</span>
           <a className="nav-link" href={localeHref('/research')}>
-            Research
+            {strings.nav.research}
           </a>
           <a className="nav-link" href={localeHref('/writing')}>
-            Insights
+            {strings.nav.insights}
           </a>
           <a className="nav-link" href={localeHref('/about')}>
-            About
+            {strings.nav.about}
           </a>
           <a className="nav-link" href={localeHref('/contact')}>
-            Contact
+            {strings.nav.contact}
           </a>
         </nav>
       </section>

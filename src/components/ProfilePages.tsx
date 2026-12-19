@@ -12,7 +12,7 @@ export function AboutPage() {
       <PageHero
         eyebrow={aboutPage.eyebrow}
         illustration={{
-          alt: 'Illustrated portrait of Mathis Certenais',
+          alt: strings.pages.portraitAlt,
           src: '/images/mathis/mathis-portrait.webp',
         }}
         intro={aboutPage.intro}
@@ -53,7 +53,7 @@ export function AboutPage() {
       <section className="profile-section profile-section--surface">
         <div className="section">
           <div className="section-heading">
-            <h2>Research themes</h2>
+            <h2>{strings.pages.researchThemes}</h2>
           </div>
           <ul className="expertise-grid">
             {expertise.map((item) => (
@@ -104,7 +104,7 @@ export function ResumePage() {
       <div className="resume-layout section">
         <aside>
           <section>
-            <h2>Contact</h2>
+            <h2>{strings.fallbacks.contactHeading}</h2>
             <a href={`mailto:${identity.email}`}>{identity.email}</a>
             <a href={identity.linkedin} rel="noreferrer" target="_blank">
               LinkedIn ↗
@@ -113,7 +113,7 @@ export function ResumePage() {
             <p>{identity.location}</p>
           </section>
           <section>
-            <h2>Research themes</h2>
+            <h2>{strings.pages.researchThemes}</h2>
             <ul>
               {expertise.map((item) => (
                 <li key={item}>{item}</li>
@@ -165,7 +165,7 @@ export function ResumePage() {
           </section>
 
           <section>
-            <p className="section-label">Relevant certifications</p>
+            <p className="section-label">{strings.fallbacks.certifications}</p>
             {resumePage.certifications.map((certification) => (
               <article className="resume-entry" key={certification.title}>
                 <p>{certification.date}</p>

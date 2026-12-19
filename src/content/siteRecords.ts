@@ -104,10 +104,11 @@ export const site = {
 }
 
 /**
- * No page has a revision date recorded anywhere in the repository. `null` means
- * the builder should omit `dateModified` rather than guess one from a build
- * timestamp or from the last commit to `en.ts`, which would claim every page
- * changed the same day.
+ * Page revision dates are not recorded in the repository; `null` means the
+ * builder omits `dateModified` rather than guessing one from a build timestamp
+ * or the last commit to `en.ts`, which would claim every page changed the same
+ * day. The accessibility page is the exception: it was re-audited and rewritten
+ * on 19 December 2026, so it carries that date.
  */
 const noPageDate: Localised<string | null> = { en: null, fr: null }
 
@@ -263,6 +264,7 @@ export const pageRecords: PageRecord[] = [
         'HPC webinar',
         'hackathon',
         'captions and transcripts',
+        'audio description',
         'radio astronomy',
       ],
       fr: [
@@ -270,6 +272,7 @@ export const pageRecords: PageRecord[] = [
         'webinaire de calcul haute performance',
         'hackathon',
         'sous-titres et transcriptions',
+        'audiodescription',
         'radioastronomie',
       ],
     },
@@ -284,8 +287,8 @@ export const pageRecords: PageRecord[] = [
       { name: 'SKA', type: 'Thing' },
     ],
     aiSummary: {
-      en: 'Six recordings: an ECLAT interview on data logistics, a webinar on HPC application services for radio astronomy, highlights from an international hackathon in Rennes, a silent demo of the MCP server for the DDF Pipeline, an 86-second SC26 pitch and the 12:49 SC26 talk on enabling radio astronomy to use French supercomputers. Each carries captions or a text alternative, and the SC26 videos add English and French caption tracks and edited transcripts.',
-      fr: 'Six enregistrements : un entretien ECLAT sur la logistique des données, un webinaire sur les services applicatifs de calcul haute performance pour la radioastronomie, les temps forts d’un hackathon international à Rennes, une démonstration muette du serveur MCP du DDF Pipeline, un pitch SC26 de 86 secondes et la conférence SC26 de 12 min 49 sur l’ouverture des supercalculateurs français à la radioastronomie. Chacun dispose de sous-titres ou d’une alternative textuelle, et les vidéos SC26 ajoutent des sous-titres en anglais et en français et des transcriptions relues.',
+      en: 'Six recordings: an ECLAT interview, a webinar on HPC application services for radio astronomy, Rennes hackathon highlights, a silent MCP demo for the DDF Pipeline, an 86-second SC26 pitch and the 12:49 SC26 talk. Each carries captions or a text alternative; SC26 videos add English and French captions and edited transcripts, and audio-described versions exist in English and French for the SC26 talk and MCP demo and in French for the webinar. Audio description is not necessary for the pitch, interview and hackathon, where speech carries the content.',
+      fr: 'Six enregistrements : un entretien ECLAT, un webinaire sur les services applicatifs de calcul haute performance pour la radioastronomie, les temps forts d’un hackathon à Rennes, une démo MCP muette du DDF Pipeline, un pitch SC26 de 86 secondes et la conférence SC26 de 12 min 49. Chacun dispose de sous-titres ou d’une alternative textuelle ; les vidéos SC26 ajoutent des sous-titres anglais et français et des transcriptions relues, et des versions audiodécrites existent en anglais et français pour la conférence SC26 et la démo MCP, et en français pour le webinaire. L’audiodescription n’est pas nécessaire pour le pitch, l’entretien et le hackathon, dont la parole porte le contenu.',
     },
     dateModified: noPageDate,
   },
@@ -389,6 +392,7 @@ export const pageRecords: PageRecord[] = [
         'WCAG AA',
         'audit',
         'captions',
+        'audio description',
         'keyboard navigation',
       ],
       fr: [
@@ -397,6 +401,7 @@ export const pageRecords: PageRecord[] = [
         'WCAG AA',
         'audit',
         'sous-titres',
+        'audiodescription',
         'navigation au clavier',
       ],
     },
@@ -409,10 +414,10 @@ export const pageRecords: PageRecord[] = [
       { name: 'LinkedIn', type: 'Organization' },
     ],
     aiSummary: {
-      en: 'The statement lists what the October 2026 audit verified — contrast, heading structure, keyboard path, forms, reflow and captions — and what remains: a manual screen-reader review and audio description for the webinar and the SC26 talk. On the 79 applicable RGAA 4.1 criteria it reports 77 compliant, and calls the result a partial audit rather than a certification.',
-      fr: 'La déclaration liste ce que l’audit d’octobre 2026 a vérifié — contrastes, structure des titres, parcours au clavier, formulaires, adaptation à la largeur et sous-titres — et ce qui reste à faire : une revue manuelle avec lecteur d’écran et l’audiodescription du webinaire et de la conférence SC26. Sur les 79 critères RGAA 4.1 applicables, 77 sont conformes, et la page parle d’un audit partiel, non d’une certification.',
+      en: 'The statement sets out a site aiming to meet WCAG 2.2 AA and RGAA 4.1, re-audited 19 December 2026 after October 2026: axe-core over 40 canonical routes found no violations, and manual checks covered contrast, headings, keyboard, forms, reflow, text spacing, target sizes and captions. It lists audio-described versions in English and French for the SC26 talk and silent MCP demo, and in French for the ECLAT webinar, with audio description unnecessary for the pitch, interview and hackathon where speech carries the content. On the 79 applicable RGAA 4.1.2 criteria it reports 79 compliant — 100 % — and calls the result a partial audit, not a certification.',
+      fr: 'La déclaration présente un site visant WCAG 2.2 AA et RGAA 4.1, réaudité le 19 décembre 2026 après octobre 2026 : axe-core sur 40 routes canoniques n’a relevé aucune violation, et des contrôles manuels ont porté sur contraste, titres, clavier, formulaires, reflow, espacement, cibles et sous-titres. Elle recense les versions audiodécrites en anglais et français de la conférence SC26 et de la démo MCP muette, et en français du webinaire ECLAT, l’audiodescription étant inutile pour le pitch, l’entretien et le hackathon dont la parole porte le contenu. Sur les 79 critères applicables du RGAA 4.1.2, elle en déclare 79 conformes — 100 % — et parle d’audit partiel, non de certification.',
     },
-    dateModified: noPageDate,
+    dateModified: { en: '2026-12-19', fr: '2026-12-19' },
   },
 ]
 

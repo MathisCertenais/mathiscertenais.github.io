@@ -15,6 +15,8 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
   const { videoItems, videosPage } = content
   const sectionHeading = heading ?? videosPage.sectionHeading
   const [activeVideo, setActiveVideo] = useState<VideoItem | null>(null)
+  const hasDefaultCaption =
+    activeVideo?.captions?.some((caption) => caption.default) ?? false
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const modalRef = useRef<HTMLDivElement>(null)
   const videoTriggerRef = useRef<HTMLButtonElement | null>(null)
@@ -104,7 +106,7 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
                 </span>
               </span>
               <span className="video-card__title">
-                <span className="visually-hidden">Play: </span>
+                <span className="visually-hidden">{strings.a11y.playVideo}</span>
                 <span className="video-card__title-full">{video.title}</span>
                 <span className="video-card__title-short">{video.shortTitle}</span>
               </span>
@@ -126,7 +128,7 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
               role="dialog"
             >
               <button
-                aria-label="Close video"
+                aria-label={strings.a11y.closeVideo}
                 className="video-modal__close"
                 onClick={() => setActiveVideo(null)}
                 ref={closeButtonRef}
@@ -165,9 +167,9 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
                       poster={activeVideo.poster ?? activeVideo.image}
                       src={activeVideo.src}
                     >
-                      {activeVideo.captions?.map((caption) => (
+                      {activeVideo.captions?.map((caption, index) => (
                         <track
-                          default={caption.default}
+                          default={caption.default || (!hasDefaultCaption && index === 0)}
                           key={caption.src}
                           kind="captions"
                           label={caption.label}
@@ -175,7 +177,7 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
                           srcLang={caption.lang}
                         />
                       ))}
-                      Your browser does not support the video element.
+                      {strings.pages.videoFallback}
                     </video>
                   )}
                 </div>
@@ -185,7 +187,7 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
                     <small>{activeVideo.description}</small>
                   </div>
                   <a href={activeVideo.externalHref} rel="noreferrer" target="_blank">
-                    View source ↗
+                    {strings.pages.viewSource} ↗
                     <NewTabHint label={strings.a11y.newTab} />
                   </a>
                 </div>
@@ -205,6 +207,18 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
                     {strings.pages.transcript} <ArrowIcon external />
                     <NewTabHint label={strings.a11y.newTab} />
                   </a>
+                ) : null}
+                {activeVideo.described?.length ? (
+                  <ul className="video-described">
+                    {activeVideo.described.map((version) => (
+                      <li key={version.src}>
+                        <a href={version.src} rel="noreferrer" target="_blank">
+                          {strings.pages.audioDescribed} — {version.label} <ArrowIcon external />
+                          <NewTabHint label={strings.a11y.newTab} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
                 ) : null}
               </div>
             </div>,

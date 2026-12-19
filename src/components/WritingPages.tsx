@@ -145,6 +145,8 @@ export function ArticlePage({ articleId }: { articleId: string }) {
               ? videoItems.find((item) => item.id === 'sc26-talk')
               : undefined
 
+  const hasDefaultCaption = video?.captions?.some((caption) => caption.default) ?? false
+
   return (
     <main className="article-page" id="main-content" tabIndex={-1}>
       <article>
@@ -173,13 +175,9 @@ export function ArticlePage({ articleId }: { articleId: string }) {
         <div className="article-prose section">
           {article.status === 'coming-soon' ? (
             <div className="coming-soon-card">
-              <p className="section-label">Coming soon</p>
-              <h2>This research note is still being prepared.</h2>
-              <p>
-                The supplied source includes the title, date, and topic but no completed article
-                body. It is intentionally presented as forthcoming instead of publishing invented
-                content under Mathis’s name.
-              </p>
+              <p className="section-label">{strings.pages.comingSoon}</p>
+              <h2>{strings.pages.comingSoonHeading}</h2>
+              <p>{strings.pages.comingSoonBody}</p>
               <a className="button button--primary" href={localeHref('/research')}>
                 {strings.pages.exploreResearchArea} <ArrowIcon />
               </a>
@@ -194,38 +192,40 @@ export function ArticlePage({ articleId }: { articleId: string }) {
               />
 
               {video ? (
-                <figure className="article-media">
-                  {video.kind === 'iframe' ? (
-                    <iframe
-                      allow="fullscreen; picture-in-picture"
-                      allowFullScreen
-                      loading="lazy"
-                      sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
-                      src={video.src}
-                      title={video.title}
-                    />
-                  ) : (
-                    <video
-                      controls
-                      playsInline
-                      poster={video.poster ?? video.image}
-                      preload="metadata"
-                      src={video.src}
-                    >
-                      {video.captions?.map((caption) => (
-                        <track
-                          default={caption.default}
-                          key={caption.src}
-                          kind="captions"
-                          label={caption.label}
-                          src={caption.src}
-                          srcLang={caption.lang}
-                        />
-                      ))}
-                      Your browser does not support the video element.
-                    </video>
-                  )}
-                  <figcaption>{video.description}</figcaption>
+                <div className="article-media">
+                  <figure>
+                    {video.kind === 'iframe' ? (
+                      <iframe
+                        allow="fullscreen; picture-in-picture"
+                        allowFullScreen
+                        loading="lazy"
+                        sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                        src={video.src}
+                        title={video.title}
+                      />
+                    ) : (
+                      <video
+                        controls
+                        playsInline
+                        poster={video.poster ?? video.image}
+                        preload="metadata"
+                        src={video.src}
+                      >
+                        {video.captions?.map((caption, index) => (
+                          <track
+                            default={caption.default || (!hasDefaultCaption && index === 0)}
+                            key={caption.src}
+                            kind="captions"
+                            label={caption.label}
+                            src={caption.src}
+                            srcLang={caption.lang}
+                          />
+                        ))}
+                        {strings.pages.videoFallback}
+                      </video>
+                    )}
+                    <figcaption>{video.description}</figcaption>
+                  </figure>
                   {video.transcript ? (
                     <details className="video-transcript">
                       <summary>{strings.pages.transcript}</summary>
@@ -243,13 +243,25 @@ export function ArticlePage({ articleId }: { articleId: string }) {
                       <NewTabHint label={strings.a11y.newTab} />
                     </a>
                   ) : null}
-                </figure>
+                  {video.described?.length ? (
+                    <ul className="video-described">
+                      {video.described.map((version) => (
+                        <li key={version.src}>
+                          <a href={version.src} rel="noreferrer" target="_blank">
+                            {strings.pages.audioDescribed} — {version.label} <ArrowIcon external />
+                            <NewTabHint label={strings.a11y.newTab} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               ) : null}
 
               {article.sourceHref ? (
                 <p className="article-source">
                   <a href={article.sourceHref} rel="noreferrer" target="_blank">
-                    View the primary source <ArrowIcon external />
+                    {strings.pages.viewPrimarySource} <ArrowIcon external />
                     <NewTabHint label={strings.a11y.newTab} />
                   </a>
                 </p>
@@ -259,8 +271,8 @@ export function ArticlePage({ articleId }: { articleId: string }) {
         </div>
       </article>
 
-      <nav aria-label="More insights" className="related-writing section">
-        <p className="section-label">More insights</p>
+      <nav aria-label={strings.pages.moreInsights} className="related-writing section">
+        <p className="section-label">{strings.pages.moreInsights}</p>
         {articleItems
           .filter((item) => item.id !== article.id)
           .map((item) => (

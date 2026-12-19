@@ -163,7 +163,7 @@ export function ContactPage() {
       </div>
 
       <PageHero
-        eyebrow="Contact"
+        eyebrow={strings.nav.contact}
         intro={strings.pages.contactRoutes}
         title={strings.pages.contactTitle}
       />
@@ -251,9 +251,9 @@ export function ContactPage() {
             it; its label is deliberately untranslated because no visitor reads
             it — it only has to look like a field worth filling to a bot.
           */}
-          <label aria-hidden="true" className="contact-form__trap">
+          <label className="contact-form__trap" inert>
             <span>Company</span>
-            <input autoComplete="off" name="botcheck" tabIndex={-1} type="checkbox" />
+            <input name="botcheck" tabIndex={-1} type="checkbox" />
           </label>
           <button className="button button--primary" disabled={status === 'sending'} type="submit">
             {status === 'sending' ? strings.pages.sending : strings.pages.send} <ArrowIcon />

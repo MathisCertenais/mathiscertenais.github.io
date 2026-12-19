@@ -28,7 +28,7 @@ export function BusinessCard({ variant = 'page' }: { variant?: CardVariant }) {
       className={`business-card${isShare ? ' business-card--share' : ''}`}
     >
       <img
-        alt="Sketch portrait of Mathis Certenais"
+        alt={strings.pages.sketchPortraitAlt}
         className="business-card__portrait"
         height={1050}
         src={businessCard.portrait}
@@ -67,7 +67,7 @@ export function BusinessCard({ variant = 'page' }: { variant?: CardVariant }) {
       </div>
       {isShare ? null : (
         <img
-          alt="QR code that opens mathiscertenais.com"
+          alt={strings.pages.qrAlt}
           className="business-card__code"
           height={1024}
           src={businessCard.qr}

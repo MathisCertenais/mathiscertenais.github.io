@@ -10,7 +10,7 @@
   },
   "title": "Vidéos | Mathis Certenais",
   "description": "Entretiens, webinaires et événements de recherche collaboratifs issus du travail de Mathis avec ECLAT et la communauté radioastronomique.",
-  "aiSummary": "Six enregistrements : un entretien ECLAT sur la logistique des données, un webinaire sur les services applicatifs de calcul haute performance pour la radioastronomie, les temps forts d’un hackathon international à Rennes, une démonstration muette du serveur MCP du DDF Pipeline, un pitch SC26 de 86 secondes et la conférence SC26 de 12 min 49 sur l’ouverture des supercalculateurs français à la radioastronomie. Chacun dispose de sous-titres ou d’une alternative textuelle, et les vidéos SC26 ajoutent des sous-titres en anglais et en français et des transcriptions relues.",
+  "aiSummary": "Six enregistrements : un entretien ECLAT, un webinaire sur les services applicatifs de calcul haute performance pour la radioastronomie, les temps forts d’un hackathon à Rennes, une démo MCP muette du DDF Pipeline, un pitch SC26 de 86 secondes et la conférence SC26 de 12 min 49. Chacun dispose de sous-titres ou d’une alternative textuelle ; les vidéos SC26 ajoutent des sous-titres anglais et français et des transcriptions relues, et des versions audiodécrites existent en anglais et français pour la conférence SC26 et la démo MCP, et en français pour le webinaire. L’audiodescription n’est pas nécessaire pour le pitch, l’entretien et le hackathon, dont la parole porte le contenu.",
   "authors": [
     {
       "name": "Mathis Certenais",
@@ -23,6 +23,7 @@
     "webinaire de calcul haute performance",
     "hackathon",
     "sous-titres et transcriptions",
+    "audiodescription",
     "radioastronomie"
   ],
   "entities": [

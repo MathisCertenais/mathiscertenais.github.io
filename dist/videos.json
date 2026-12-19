@@ -10,7 +10,7 @@
   },
   "title": "Videos | Mathis Certenais",
   "description": "Interviews, webinars, and research-event videos about HPC, data logistics, and radio astronomy.",
-  "aiSummary": "Six recordings: an ECLAT interview on data logistics, a webinar on HPC application services for radio astronomy, highlights from an international hackathon in Rennes, a silent demo of the MCP server for the DDF Pipeline, an 86-second SC26 pitch and the 12:49 SC26 talk on enabling radio astronomy to use French supercomputers. Each carries captions or a text alternative, and the SC26 videos add English and French caption tracks and edited transcripts.",
+  "aiSummary": "Six recordings: an ECLAT interview, a webinar on HPC application services for radio astronomy, Rennes hackathon highlights, a silent MCP demo for the DDF Pipeline, an 86-second SC26 pitch and the 12:49 SC26 talk. Each carries captions or a text alternative; SC26 videos add English and French captions and edited transcripts, and audio-described versions exist in English and French for the SC26 talk and MCP demo and in French for the webinar. Audio description is not necessary for the pitch, interview and hackathon, where speech carries the content.",
   "authors": [
     {
       "name": "Mathis Certenais",
@@ -23,6 +23,7 @@
     "HPC webinar",
     "hackathon",
     "captions and transcripts",
+    "audio description",
     "radio astronomy"
   ],
   "entities": [

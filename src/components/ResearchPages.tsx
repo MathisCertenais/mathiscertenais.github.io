@@ -84,7 +84,7 @@ export function ResearchPage() {
 
       <section className="research-section section">
         <div className="section-heading">
-          <p className="section-label">Perspectives</p>
+          <p className="section-label">{strings.pages.perspectivesLabel}</p>
           <h2>{strings.pages.perspectives}</h2>
         </div>
         <div className="research-perspectives">

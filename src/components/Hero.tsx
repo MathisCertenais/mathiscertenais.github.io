@@ -44,7 +44,7 @@ export function Hero() {
         </div>
 
         <img
-          alt="Illustrated portrait of Mathis Certenais"
+          alt={strings.pages.portraitAlt}
           className="hero__portrait"
           height="525"
           src="/images/mathis/mathis-portrait.webp"

@@ -1783,13 +1783,13 @@ export const accessibilityPage = {
   eyebrow: 'Accessibilité',
   title: 'Déclaration d’accessibilité',
   intro:
-    'Ce site vise le niveau AA des WCAG 2.1 et du RGAA 4.1. Il a fait l’objet d’un audit en octobre 2026, combinant des outils automatiques et des vérifications manuelles. Cette page décrit ce qui a été vérifié, ce qui reste à tester, et comment signaler un problème.',
+    'Ce site vise le niveau AA des WCAG 2.2 et du RGAA 4.1. Il a fait l’objet d’un audit en octobre 2026, réaudité le 19 décembre 2026, combinant des outils automatiques et des vérifications manuelles. Cette page décrit ce qui a été vérifié, ce qui reste à tester, et comment signaler un problème.',
   approach: {
     label: 'Notre approche',
     heading: 'L’accessibilité fait partie du travail, elle n’est pas un ajout.',
     paragraphs: [
       'Le site repose sur du HTML sémantique, un focus visible, un lien d’évitement et des landmarks. Les couleurs ont été choisies pour respecter le contraste AA dans les thèmes clair et sombre.',
-      'Les vidéos proposent des sous-titres synchronisés lorsque la source le permet, et une alternative textuelle pour la démonstration muette. Les sous-titres ajoutés pour le site sont relus ou traduits à la main à partir de transcriptions automatiques ou de sous-titres sources. Les animations sont réduites si le visiteur le demande.',
+      'Les vidéos proposent des sous-titres synchronisés lorsque la source le permet, des versions audiodécrites lorsque l’image porte un contenu que la parole ne dit pas, et une alternative textuelle pour la démonstration muette. Les sous-titres ajoutés pour le site sont relus ou traduits à la main à partir de transcriptions automatiques ou de sous-titres sources. Les animations sont réduites si le visiteur le demande.',
     ],
   },
   verified: {
@@ -1802,6 +1802,7 @@ export const accessibilityPage = {
       'Champs de formulaire étiquetés, obligatoires indiqués, messages d’erreur en ligne et région de statut, avec des textes alternatifs descriptifs pour les images (WCAG 1.1.1, 3.3.1, 3.3.2, 3.3.3).',
       'Reflow sans défilement horizontal à 320 px, texte à 200 % et espacement du texte WCAG (WCAG 1.4.10, 1.4.12).',
       'Sous-titres et transcriptions pour l’entretien, le hackathon, le webinaire et les deux vidéos SC26, avec des sous-titres en anglais et en français pour l’entretien et les deux vidéos SC26 ; alternative textuelle pour la démo MCP muette ; et sous-titres natifs du lecteur PeerTube (WCAG 1.2.2).',
+      'Versions audiodécrites de la conférence SC26 (anglais et français), du webinaire ECLAT (français) et de la démo MCP muette (anglais et français) ; l’audiodescription n’est pas nécessaire pour le pitch SC26, l’entretien ECLAT et le hackathon, dont la parole porte le contenu (WCAG 1.2.5 AA ; RGAA 4.5, 4.6).',
       'Avertissement avant l’ouverture d’un nouvel onglet (RGAA 13.2).',
     ],
   },
@@ -1810,7 +1811,6 @@ export const accessibilityPage = {
     heading: 'Ce qui reste à tester ou à améliorer.',
     items: [
       'Le zoom navigateur à 200 % et une revue complète avec lecteur d’écran restent à valider manuellement.',
-      'L’audiodescription des diapositives du webinaire et de la conférence SC26 reste à valider.',
       'Les contenus tiers (LinkedIn, PeerTube) ont leur propre accessibilité, que ce site ne maîtrise pas.',
       'La transcription du webinaire est automatique ; les noms propres et termes techniques ont été relus, mais une validation humaine reste recommandée.',
       'Les sous-titres et transcriptions SC26 sont relus ou traduits à la main à partir de transcriptions automatiques ; les passages inaudibles sont signalés par [inaudible].',
@@ -1820,9 +1820,9 @@ export const accessibilityPage = {
     label: 'Audit',
     heading: 'Méthode et périmètre.',
     paragraphs: [
-      'Octobre 2026 — audit automatique avec axe-core (WCAG 2.1 A/AA) sur neuf routes, thèmes clair et sombre, desktop et mobile : aucune violation.',
-      'Les vérifications manuelles ont porté sur le contraste, la structure des titres, la navigation, les formulaires (champs obligatoires, erreurs en ligne, focus), les images, la langue, le reflow, le texte à 200 %, l’espacement du texte et l’avertissement de nouvel onglet. Il s’agit d’un audit partiel, pas d’une certification RGAA complète.',
-      'Sur les 79 critères applicables du RGAA 4.1.2, 77 sont conformes et 2 restent à valider (audiodescription du webinaire et de la conférence SC26) : taux de conformité de 97,5 %. 27 critères ne s’appliquent pas.',
+      'Octobre 2026, réaudité le 19 décembre 2026 — audit automatique avec axe-core (WCAG 2.2 A/AA) sur les 40 routes canoniques, thèmes clair et sombre, desktop et mobile, et les états vidéo et transcription : aucune violation. HTML validé avec Nu : aucune erreur.',
+      'Les vérifications manuelles ont porté sur le contraste (y compris les indicateurs de focus sur fonds sombres), la structure des titres, la navigation, les formulaires (champs obligatoires, erreurs en ligne, focus), les images, la langue, le reflow et l’espacement du texte à 320 px, le texte à 200 %, la taille des cibles, l’avertissement de nouvel onglet et les parcours au clavier. Il s’agit d’un audit partiel, pas d’une certification RGAA complète.',
+      'Sur les 79 critères applicables du RGAA 4.1.2, 79 sont conformes : taux de conformité de 100 %. 27 critères ne s’appliquent pas.',
     ],
   },
   contact: {
