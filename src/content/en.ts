@@ -263,6 +263,13 @@ export interface VideoItem {
   id: string
   image: string
   kind: VideoKind
+  /** Player aspect ratio. Defaults to landscape (16:9) when omitted. */
+  orientation?: 'landscape' | 'portrait'
+  /**
+   * In-player poster for a portrait clip whose card thumbnail is a composed
+   * landscape board. Defaults to `image`.
+   */
+  poster?: string
   /** Short title used on small screens, where the full title is too long. */
   shortTitle: string
   src: string
@@ -275,13 +282,52 @@ export interface VideoItem {
 
 export const videoItems: VideoItem[] = [
   {
+    id: 'sc26-pitch',
+    title: 'Pitch: Enabling Radio Astronomy to Use French Supercomputers at SC26',
+    shortTitle: 'SC26 pitch',
+    description:
+      'An 86-second pitch, recorded in Chicago, on opening French supercomputers to radio astronomy.',
+    kind: 'video',
+    src: '/images/mathis/videos/sc26-pitch.mp4',
+    externalHref: '/insights/exascale-astronomy-cybersecurity',
+    image: '/images/mathis/videos/sc26-pitch.webp',
+    poster: '/images/mathis/videos/sc26-pitch-poster.webp',
+    orientation: 'portrait',
+    captions: [
+      { src: '/captions/sc26-pitch.en.vtt', lang: 'en', label: 'English', default: true },
+      { src: '/captions/sc26-pitch.fr.vtt', lang: 'fr', label: 'Français' },
+    ],
+    transcript:
+      'Hello everyone, today I’m in Chicago and I presented my work at the Supercomputing Conference about enabling radio astronomy to use French supercomputers. So, next-generation radio telescopes such as the SKA will produce exascale volumes of data that need national HPC centres to process it. And astrophysicists traditionally use local clusters with shared access models, so they have one account for multiple users. On the other hand, French supercomputers are classified as strategic national assets, and the cybersecurity regulations impose one account per person. So we remove today this friction by exposing scientific applications as a service. So this is the Netflix for astronomy. And today astronomers from South Africa, England and France can connect through our website, select the scientific application they want to use to study galaxies, pulsars, black holes. They can tweak applicative parameters and hit on play. And that’s it. They don’t have to worry about HPC complexity.',
+  },
+  {
+    id: 'sc26-talk',
+    title:
+      'Talk: Enabling Radio Astronomy to Use French Supercomputers (SC26 WORKS 2026)',
+    shortTitle: 'SC26 talk',
+    description:
+      'The 12:49 recording: the presentation of the SC26 WORKS 2026 paper, followed by audience questions.',
+    kind: 'video',
+    src: '/images/mathis/videos/sc26-talk.mp4',
+    externalHref: '/insights/exascale-astronomy-cybersecurity',
+    image: '/images/mathis/videos/sc26-talk.webp',
+    captions: [
+      { src: '/captions/sc26-talk.en.vtt', lang: 'en', label: 'English', default: true },
+      { src: '/captions/sc26-talk.fr.vtt', lang: 'fr', label: 'Français' },
+    ],
+    transcriptHref: '/captions/sc26-talk.en.txt',
+  },
+  {
     id: 'eclat-interview',
     title: 'Interview: At the Heart of Data Logistics for Radio Astronomy',
     shortTitle: 'Interview',
     description: 'An ECLAT interview about Mathis’s path, doctoral research, and multidisciplinary work.',
     kind: 'video',
     // WebVTT exported from the LinkedIn post's caption track.
-    captions: [{ src: '/captions/eclat-interview.en.vtt', lang: 'en', label: 'English' }],
+    captions: [
+      { src: '/captions/eclat-interview.en.vtt', lang: 'en', label: 'English', default: true },
+      { src: '/captions/eclat-interview.fr.vtt', lang: 'fr', label: 'Français' },
+    ],
     transcriptHref: '/captions/eclat-interview.en.txt',
     src: 'https://eclat-lab.fr/wp-content/uploads/2025/09/ECLAT-interview-matthis-2025-Website-v3.mp4',
     externalHref: sourceLinks.eclatInterview,
@@ -2237,7 +2283,7 @@ export const accessibilityPage = {
     heading: 'Accessibility is part of the work, not an afterthought.',
     paragraphs: [
       'The site uses semantic HTML, visible focus, a skip link and landmarks. Colour tokens were chosen to pass AA contrast in both the light and dark themes.',
-      'Videos provide synchronized captions where the source allows it, and a text alternative for the silent demo. Motion is reduced when the visitor asks for it.',
+      'Videos provide synchronised captions where the source allows it, and a text alternative for the silent demo. Captions added for the site are edited or translated by hand from automatic transcripts and source captions. Motion is reduced when the visitor asks for it.',
     ],
   },
   verified: {
@@ -2249,7 +2295,7 @@ export const accessibilityPage = {
       'Keyboard access, visible focus, a skip link, the current page marked with aria-current, and focus management in menus and dialogs (WCAG 2.1.1, 2.4.3, 2.4.7).',
       'Form fields with associated labels, required indicators, inline error messages and a status region, plus descriptive alternative text for images (WCAG 1.1.1, 3.3.1, 3.3.2, 3.3.3).',
       'Reflow without horizontal scrolling at 320 px, 200 % text and the WCAG text-spacing settings (WCAG 1.4.10, 1.4.12).',
-      'Captions and transcripts for the interview, the hackathon and the webinar, a text alternative for the silent MCP demo, and native captions on the PeerTube player (WCAG 1.2.2).',
+      'Captions and transcripts for the interview, the hackathon, the webinar and the two SC26 videos, with English and French captions for the interview and the two SC26 videos; a text alternative for the silent MCP demo; and native captions on the PeerTube player (WCAG 1.2.2).',
       'A warning before opening a new tab (RGAA 13.2).',
     ],
   },
@@ -2258,9 +2304,10 @@ export const accessibilityPage = {
     heading: 'What remains to be tested or improved.',
     items: [
       'Browser zoom (200 %) and a full screen-reader review remain to be validated manually.',
-      'Audio description of the webinar slides remains to be validated.',
+      'Audio description of the webinar and SC26 talk slides remains to be validated.',
       'Third-party content (LinkedIn, PeerTube) has its own accessibility, which this site does not control.',
       'The webinar transcript is automatic; proper nouns and technical terms have been reviewed, but a human validation is still recommended.',
+      'The SC26 captions and transcripts are edited or translated by hand from automatic transcripts; unintelligible passages are marked [inaudible].',
     ],
   },
   audit: {
@@ -2269,7 +2316,7 @@ export const accessibilityPage = {
     paragraphs: [
       'October 2026 — automated audit with axe-core (WCAG 2.1 A/AA) across nine routes, light and dark themes, desktop and mobile: no violations.',
       'Manual checks covered contrast, heading structure, navigation, forms (required fields, inline errors, focus), images, language, reflow, 200 % text, text spacing and the new-tab warning. This is a partial audit, not a full RGAA certification.',
-      'On the 79 applicable RGAA 4.1.2 criteria, 77 are compliant and 2 remain to be validated (audio description for the webinar): a 97.5 % compliance rate. 27 criteria do not apply.',
+      'On the 79 applicable RGAA 4.1.2 criteria, 77 are compliant and 2 remain to be validated (audio description for the webinar and the SC26 talk): a 97.5 % compliance rate. 27 criteria do not apply.',
     ],
   },
   contact: {
@@ -2307,7 +2354,7 @@ export const writingPage = {
 export const videosPage = {
   eyebrow: 'Videos',
   intro:
-    'Interviews, webinars, and collaborative research events from Mathis’s work with ECLAT and the radio-astronomy community.',
+    'Interviews, webinars, talks, pitches, and collaborative research events from Mathis’s work with ECLAT and the radio-astronomy community.',
   sectionHeading: 'Watch & listen',
   title: 'Research, explained in context.',
 } as const

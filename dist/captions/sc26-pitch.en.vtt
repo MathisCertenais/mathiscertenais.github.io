@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.030 --> 00:00:03.950
+Hello everyone, today I’m in Chicago
+
+00:00:03.950 --> 00:00:08.340
+and I presented my work at the
+Supercomputing Conference
+
+00:00:08.370 --> 00:00:13.880
+about enabling radio astronomy to use
+French supercomputers.
+
+00:00:13.900 --> 00:00:19.120
+So, next-generation radio telescopes such
+as the SKA
+
+00:00:19.120 --> 00:00:22.600
+will produce exascale volumes of data
+
+00:00:22.630 --> 00:00:28.600
+that need national HPC centres to process
+it.
+
+00:00:28.660 --> 00:00:32.300
+And astrophysicists traditionally use
+
+00:00:32.300 --> 00:00:36.160
+local clusters with shared access models,
+
+00:00:36.180 --> 00:00:40.600
+so they have one account for multiple
+users.
+
+00:00:40.620 --> 00:00:44.500
+On the other hand, French supercomputers
+
+00:00:44.500 --> 00:00:48.400
+are classified as strategic national
+assets,
+
+00:00:48.420 --> 00:00:54.120
+and the cybersecurity regulations impose
+one account per person.
+
+00:00:54.140 --> 00:00:57.300
+So we remove today this friction
+
+00:00:57.300 --> 00:01:02.400
+by exposing scientific applications as a
+service.
+
+00:01:02.500 --> 00:01:05.120
+So this is the Netflix for astronomy.
+
+00:01:05.140 --> 00:01:09.000
+And today astronomers from South Africa,
+
+00:01:09.000 --> 00:01:12.240
+England and France can connect through our
+website,
+
+00:01:12.260 --> 00:01:15.400
+select the scientific application they
+want
+
+00:01:15.400 --> 00:01:18.240
+to use to study galaxies, pulsars, black
+holes.
+
+00:01:18.260 --> 00:01:21.960
+They can tweak applicative parameters and
+hit on play.
+
+00:01:21.980 --> 00:01:25.640
+And that’s it. They don’t have to worry
+about HPC complexity.

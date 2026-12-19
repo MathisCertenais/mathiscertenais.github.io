@@ -37,7 +37,7 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
       if (event.key !== 'Tab') return
       const focusableElements = Array.from(
         modalRef.current?.querySelectorAll<HTMLElement>(
-          'button:not([disabled]), iframe, video[controls], a[href]',
+          'button:not([disabled]), iframe, video[controls], summary, a[href]',
         ) ?? [],
       )
       if (focusableElements.length === 0) return
@@ -134,8 +134,20 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
               >
                 ×
               </button>
-              <div className="video-modal__panel video-modal__panel--landscape">
-                <div className="video-modal__frame video-modal__frame--landscape">
+              <div
+                className={
+                  activeVideo.orientation === 'portrait'
+                    ? 'video-modal__panel'
+                    : 'video-modal__panel video-modal__panel--landscape'
+                }
+              >
+                <div
+                  className={
+                    activeVideo.orientation === 'portrait'
+                      ? 'video-modal__frame'
+                      : 'video-modal__frame video-modal__frame--landscape'
+                  }
+                >
                   {activeVideo.kind === 'iframe' ? (
                     <iframe
                       allow="fullscreen; picture-in-picture"
@@ -150,7 +162,7 @@ export function VideoSection({ heading, showAllLink = true }: VideoSectionProps)
                       autoPlay
                       controls
                       playsInline
-                      poster={activeVideo.image}
+                      poster={activeVideo.poster ?? activeVideo.image}
                       src={activeVideo.src}
                     >
                       {activeVideo.captions?.map((caption) => (

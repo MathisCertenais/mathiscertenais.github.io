@@ -1,0 +1,56 @@
+Transcription — Entretien avec Mathis Certenais (ECLAT)
+
+
+[00:00] La logistique des données, le travail qu’on fait dans mon équipe,
+[00:03] c’est concevoir des outils
+[00:06] et la radioastronomie
+[00:08] est pour nous un terrain d’expérimentation.
+[00:11] On peut voir ça comme la conception
+[00:14] d’un râteau de plage, d’une pelle, d’un seau,
+[00:17] et notre bac à sable, c’est ECLAT,
+[00:20] on va jouer avec le sable, construire des choses et voir si ça tient.
+[00:25] Je m’appelle Mathis Certenais, j’ai 25 ans,
+[00:28] et j’ai intégré l’ESIR, une école d’ingénieurs à Rennes.
+[00:32] Ensuite, j’ai choisi de faire un double diplôme au Canada
+[00:35] pendant un an, sur des sujets liés à l’intelligence artificielle,
+[00:39] au cloud et à des concepts informatiques plus avancés.
+[00:42] Après ça, je suis revenu en Bretagne pour travailler sur
+[00:46] un projet lié à la logistique.
+[00:50] Ces questions ne se posaient pas forcément avant
+[00:53] parce que chacun faisait de son côté.
+[00:55] On collectait les données, on les traitait
+[00:58] et on les analysait localement.
+[01:01] Mais avec la nouvelle génération de radiotélescopes,
+[01:04] les volumes de données vont exploser
+[01:07] et il faut adapter et intégrer cette technique d’imagerie aux supercalculateurs
+[01:20] et surtout,
+[01:25] répartir le traitement de ces flux d’informations
+[01:27] sur différentes architectures et infrastructures
+[01:31] pour répondre aux questions
+[01:33] et résoudre des problèmes
+[01:37] liés à ce flux d’informations bien plus volumineux.
+[01:40] L’objectif d’ECLAT, c’est de concevoir des systèmes cyber-physiques,
+[01:43] les workflows,
+[01:47] pour la radioastronomie de demain,
+[01:50] en particulier le SKAO.
+[01:58] NumPEx réunit
+[02:01] cinq groupes d’ingénieurs,
+[02:04] de doctorants et de chercheurs qui travaillent sur
+[02:07] les enjeux numériques de demain.
+[02:12] Et YoungPEx
+[02:16] réunit tous les jeunes pour travailler
+[02:20] sur des sujets
+[02:22] qui concernent vraiment notre génération.
+[02:25] des questions auxquelles il faudra répondre pour nous, demain.
+[02:28] On s’est concentrés sur deux sujets :
+[02:30] les questions d’empreinte énergétique.
+[02:33] Comment on va faire de la recherche
+[02:36] de manière éco-responsable.
+[02:39] Et le deuxième point,
+[02:42] c’est la multidisciplinarité.
+[02:45] C’est un moment de la vie
+[02:49] où on se spécialise dans un sujet.
+[02:52] Je trouve le côté humain vraiment incroyable.
+[02:55] Rejoindre une équipe avec des spécialistes
+[02:58] et travailler au sein d’ECLAT avec des gens
+[03:02] qui ont des parcours complètement différents.

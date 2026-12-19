@@ -1,0 +1,155 @@
+Transcription — Conférence : Enabling Radio Astronomy to Use French Supercomputers (SC26 WORKS 2026)
+
+
+[00:00] Animateur : Et nous accueillons Mathis, de l’Université de Rennes,
+[00:04] qui présente : Enabling Radio Astronomy to Use French Supercomputers.
+[00:17] [inaudible] Oui, d’accord.
+[00:22] Bonjour à tous. Je m’appelle Mathis. Une petite confidence avant de commencer.
+[00:27] Je suis français, vous l’entendrez sûrement.
+[00:31] Je vais vous présenter Enabling Radio Astronomy to Use French Supercomputers.
+[00:36] Merci à François, mon directeur, et à Benjamin, qui m’a aidé
+[00:42] à le mettre en production.
+[00:44] Le contexte, c’est la nouvelle génération de radiotélescopes, tels que
+[00:50] le SKA, le Square Kilometre Array, qui produiront des volumes de données exascale
+[00:56] que les centres nationaux de calcul intensif devront traiter.
+[00:59] Notre cas d’étude est LOFAR, le Low-Frequency Array.
+[01:04] C’est le précurseur européen du SKA.
+[01:08] Et le DDF Pipeline est l’un des outils de traitement des données,
+[01:13] une application portée par la communauté qui génère des images du ciel.
+[01:18] Et c’est là qu’est la friction. Ils utilisaient traditionnellement
+[01:24] un modèle d’accès partagé à leurs grappes locales.
+[01:28] Autrement dit, un seul compte pour plusieurs utilisateurs.
+[01:33] Mais pour utiliser les supercalculateurs français, à cause de la
+[01:38] réglementation de cybersécurité, la ZRR — zone à régime restrictif —,
+[01:43] c’est une zone à accès restreint. C’est un compte par personne.
+[01:48] Nous avons donc supprimé cette friction.
+[01:54] Mais qu’implique exactement
+[01:59] la ZRR ? En fait, il y a plusieurs points.
+[02:03] Le premier, c’est l’accès nominatif et la responsabilité personnelle.
+[02:08] Ces deux points
+[02:11] sont incompatibles avec un usage partagé ou délégué des ressources.
+[02:16] Il y a aussi de nombreux points sur la traçabilité et les transferts
+[02:20] de données, qu’il faut rendre traçables,
+[02:25] et ils l’appliquent par une liste blanche, une liste blanche de calcul intensif.
+[02:31] En clair, aujourd’hui, l’utilisateur et l’exécutant doivent
+[02:37] être une seule et même identité. S’y ajoutent les contraintes
+[02:43] habituelles du calcul haute performance. Par exemple, pour
+[02:49] les astrophysiciens, c’est difficile à dimensionner via SLURM. Il y a ces
+[02:55] limites de temps d’exécution, un problème sur Adastra : 24 heures.
+[03:00] Et bien sûr, l’accès à Internet est restreint aux nœuds de connexion.
+[03:07] Il existe beaucoup de solutions. La meilleure, c’est Globus.
+[03:12] C’est vraiment pratique. Mais le problème,
+[03:16] c’est que les métadonnées sont hébergées sur AWS. Sur ce point,
+[03:22] cela peut soulever des questions de conformité à la réglementation
+[03:27] de cybersécurité à cause du CLOUD Act. D’où l’impossibilité d’utiliser Globus.
+[03:33] La deuxième solution, c’est LOFAR as a Service.
+[03:35] C’est une plateforme à portail qui permet
+[03:41] aux astrophysiciens de se connecter à un site et d’accéder à leurs
+[03:47] ressources de calcul et à leurs applications scientifiques.
+[03:52] Mais elle reposait sur la grille de calcul. Nous l’avons donc étendue
+[03:58] au paysage français du calcul intensif.
+[04:02] L’approche consiste à créer des comptes de service nommés,
+[04:09] des comptes de calcul intensif détenus par un mainteneur, ce qui permet
+[04:15] un usage délégué. C’est en discussion avec les acteurs français
+[04:20] du calcul intensif, mais nous avons aujourd’hui leur feu vert.
+[04:25] Le mainteneur, c’est un expert du calcul intensif issu de la communauté, qui va
+[04:31] déployer le code, le maintenir et assumer la responsabilité
+[04:37] des expérimentations des utilisateurs. L’utilisateur, lui, est identifié
+[04:43] par une fédération, et toute la responsabilité et l’accès
+[04:49] passent par une liste blanche gérée par le mainteneur.
+[04:54] La clé, c’est de séparer l’identité de l’utilisateur de celle de l’exécutant.
+[05:01] Parlons de l’architecture — le cadre, c’est…
+[05:04] En gros, l’encadré violet, c’est l’utilisateur.
+[05:08] Il se connecte par notre site ou par l’API, et
+[05:13] c’est une sorte de Netflix des applications scientifiques.
+[05:17] On peut donc choisir
+[05:21] l’application voulue pour étudier les galaxies ou les pulsars, etc.
+[05:25] Ils choisissent l’application voulue.
+[05:27] Puis ils règlent leur propre scénario. Ils choisissent les paramètres.
+[05:32] Ce sont les microservices applicatifs.
+[05:35] Un catalogue d’applications proposées comme un service.
+[05:39] Il permet le « lancer et oublier ».
+[05:42] C’est très important quand on a des
+[05:45] exécutions de longue durée. Et les tampons éphémères pour la logistique
+[05:51] de données transitoires. Une sorte de pile de transfert Globus.
+[05:55] Au bout du compte, quand l’utilisateur a choisi l’application
+[06:01] scientifique à utiliser, il clique sur lecture.
+[06:04] De l’autre côté, le mainteneur dispose
+[06:09] d’un exécutant tirant les tâches de l’API, vérifie la liste blanche, exécute les
+[06:15] tâches sur les centres de calcul intensif et récupère les résultats depuis l’API.
+[06:21] Et voici l’étude de cas : le DDF Pipeline.
+[06:24] Une application composite composée de DDFacet pour l’imagerie,
+[06:29] on voit les différentes étapes d’imagerie, et de killMS pour la calibration.
+[06:35] Un pixel, c’est une galaxie : c’est donc énorme.
+[06:39] Il traite les données d’antennes du radiotélescope — des ondes — et il faut
+[06:45] les convertir en images du ciel en pixels. En fait,
+[06:56] une exécution réaliste demande environ 400 Go de
+[07:02] mémoire. C’est 69 heures de traitement, et
+[07:09] moins de 40 Go de données compressées donnent
+[07:14] 600 Go de données de travail. Il faut y penser.
+[07:21] Nous avons donc fait une version parallèle de ce
+[07:25] pipeline, co-développée avec la contribution française au SKA,
+[07:31] le laboratoire commun ECLAT.
+[07:33] Parlons des chiffres. J’ai comparé plusieurs
+[07:40] installations auxquelles les astrophysiciens en Europe ont accès.
+[07:46] La première, c’est SURFsara, le site de référence
+[07:53] pour l’installation LOFAR. Il y a EOSC, l’initiative européenne
+[08:00] pour le nuage scientifique, et il y a le CNRS. Une alternative.
+[08:06] Quand on regarde les chiffres, c’est suffisant pour les données LOFAR,
+[08:11] mais pas pour les données du SKA. Ils vont donc
+[08:17] construire un réseau interne ; ce sera suffisant, mais il faut le faire.
+[08:24] Pour la version parallèle du DDF Pipeline, nous
+[08:30] avons le passage à l’échelle jusqu’à Jean Zay, le plus grand supercalculateur de
+[08:34] France. On est passé d’un nœud, avec une exécution de 68 heures,
+[08:40] à 8,7 heures pour 24 nœuds
+[08:46] alloués. Le plus important, c’est que nous avons désormais un ratio de 1 pour 1
+[08:51] entre les données d’observation du radiotélescope et le traitement.
+[08:55] C’est très important pour le SKA, parce que le stockage,
+[09:01] c’est de l’argent. Il faut y penser.
+[09:05] Et les conséquences, il y en a beaucoup.
+[09:09] La première, c’est que tout le poids pèse sur le ou les mainteneurs.
+[09:14] Il faut donc aider le mainteneur. Par exemple, le développeur peut mieux
+[09:20] documenter et aider à déployer le code sur les supercalculateurs.
+[09:26] Il y a la question de la qualité de service, car on pense à
+[09:32] un compte qui sera partagé avec la communauté.
+[09:35] Il y a donc la politique de partage équitable à prendre en compte
+[09:39] pour des supercalculateurs qui sont des
+[09:44] infrastructures à accès partagé. Il y a aussi le stockage : des centaines de Go
+[09:50] par exécution, et avec des milliers d’utilisateurs,
+[09:56] il faut réfléchir à ce que l’on
+[10:02] stocke, combien de temps, etc. C’est la question.
+[10:06] Et aussi la reproductibilité,
+[10:10] dont on a parlé tout à l’heure. Impossible aujourd’hui de faire de la
+[10:16] reproductibilité étape par étape. On vise le workflow entier,
+[10:21] au niveau du workflow : conserver les entrées, les paramètres
+[10:27] et les informations d’environnement. En conclusion, nous avons validé ce
+[10:33] cadre, et servi le DDF Pipeline comme un service sur Jean Zay, de bout en bout.
+[10:39] Et nous avons validé notre exécution intercentres sur les deux
+[10:44] supercalculateurs français : le premier à processeurs Intel, le second AMD.
+[10:50] C’est intéressant. Nous allons étendre les autres services du DDF
+[10:56] Pipeline à Adastra et à un autre, le supercalculateur Joliot-Curie.
+[11:02] Merci.
+[11:04] [Applaudissements]
+[11:10] Animateur : Merci, Mathis. Des questions ?
+[11:16] J’espère que le son est meilleur. Bonjour. Oui, je crois. Merci pour la présentation.
+[11:22] Q: Une question rapide : a-t-il été difficile de convaincre les autorités
+[11:26] françaises que votre approche était conforme ?
+[11:29] R: Pardon, il y avait un écho. Je n’ai pas compris.
+[11:32] Q: A-t-il été difficile de convaincre les autorités
+[11:35] françaises que votre approche était conforme à la réglementation ?
+[11:39] R: Oh, du côté des centres français de calcul intensif ? En fait, on a le
+[11:45] spécialiste en cybersécurité dans l’équipe, ça aide.
+[11:48] [Rires]
+[11:54] Il avait un complice à l’intérieur. Désolé.
+[11:58] Q: Oui. Pensez-vous que cela s’appliquera aussi pour… [inaudible] ?
+[12:01] R: Oui. Nous allons l’étendre, oui. C’est le plan. BSC, etc.
+[12:06] R: Nous essaierons d’en discuter, oui.
+[12:09] R: Parce que sur cette pile, on peut mettre Galaxy — on l’a fait — et on peut mettre
+[12:15] R: Pegasus aussi. Le but est de le rendre accessible. Voilà.
+[12:19] Q: Oui. Est-ce que cela gère aussi l’automatisation… Pardon, peut-être…
+[12:24] Animateur : Vous avez le temps. Allez-y.
+[12:28] Q: On peut aussi automatiser des workflows dans le centre de calcul,
+[12:31] Q: non seulement l’étendre, mais aussi passer par des exécutants dans le centre ?
+[12:37] R: Oui. C’est le cas. Oui, c’est automatisé. Voilà.
+[12:42] Animateur : Merci, Mathis. Merci. Merci.
+[12:45] [Applaudissements]

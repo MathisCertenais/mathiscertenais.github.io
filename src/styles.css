@@ -3477,6 +3477,18 @@ figure {
   max-width: 100%;
 }
 
+/* The portrait panel rises to the top of the dialog on short viewports, so the
+   fixed close button overlaps the bright corner of the video frame: it needs
+   its own dark backing to stay visible without the focus ring. */
+.video-modal:has(.video-modal__panel:not(.video-modal__panel--landscape)) .video-modal__close {
+  background: rgba(20, 20, 19, 0.62);
+}
+
+.video-modal:has(.video-modal__panel:not(.video-modal__panel--landscape))
+  .video-modal__close:hover {
+  background: rgba(20, 20, 19, 0.8);
+}
+
 .video-modal__frame--landscape {
   aspect-ratio: 16 / 9;
 }

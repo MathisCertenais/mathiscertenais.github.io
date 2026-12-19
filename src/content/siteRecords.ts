@@ -284,8 +284,8 @@ export const pageRecords: PageRecord[] = [
       { name: 'SKA', type: 'Thing' },
     ],
     aiSummary: {
-      en: 'Four recordings: an ECLAT interview on data logistics, a webinar on HPC application services for radio astronomy, highlights from an international hackathon in Rennes, and a silent demo of the MCP server for the DDF Pipeline. Each carries captions or a text alternative, and the two long talks are hosted outside this site.',
-      fr: 'Quatre enregistrements : un entretien ECLAT sur la logistique des données, un webinaire sur les services applicatifs de calcul haute performance pour la radioastronomie, les temps forts d’un hackathon international à Rennes et une démonstration muette du serveur MCP du DDF Pipeline. Chacun dispose de sous-titres ou d’une alternative textuelle, et les deux interventions longues sont hébergées hors de ce site.',
+      en: 'Six recordings: an ECLAT interview on data logistics, a webinar on HPC application services for radio astronomy, highlights from an international hackathon in Rennes, a silent demo of the MCP server for the DDF Pipeline, an 86-second SC26 pitch and the 12:49 SC26 talk on enabling radio astronomy to use French supercomputers. Each carries captions or a text alternative, and the SC26 videos add English and French caption tracks and edited transcripts.',
+      fr: 'Six enregistrements : un entretien ECLAT sur la logistique des données, un webinaire sur les services applicatifs de calcul haute performance pour la radioastronomie, les temps forts d’un hackathon international à Rennes, une démonstration muette du serveur MCP du DDF Pipeline, un pitch SC26 de 86 secondes et la conférence SC26 de 12 min 49 sur l’ouverture des supercalculateurs français à la radioastronomie. Chacun dispose de sous-titres ou d’une alternative textuelle, et les vidéos SC26 ajoutent des sous-titres en anglais et en français et des transcriptions relues.',
     },
     dateModified: noPageDate,
   },
@@ -409,8 +409,8 @@ export const pageRecords: PageRecord[] = [
       { name: 'LinkedIn', type: 'Organization' },
     ],
     aiSummary: {
-      en: 'The statement lists what the October 2026 audit verified — contrast, heading structure, keyboard path, forms, reflow and captions — and what remains: a manual screen-reader review and audio description for the webinar. On the 79 applicable RGAA 4.1 criteria it reports 77 compliant, and calls the result a partial audit rather than a certification.',
-      fr: 'La déclaration liste ce que l’audit d’octobre 2026 a vérifié — contrastes, structure des titres, parcours au clavier, formulaires, adaptation à la largeur et sous-titres — et ce qui reste à faire : une revue manuelle avec lecteur d’écran et l’audiodescription du webinaire. Sur les 79 critères RGAA 4.1 applicables, 77 sont conformes, et la page parle d’un audit partiel, non d’une certification.',
+      en: 'The statement lists what the October 2026 audit verified — contrast, heading structure, keyboard path, forms, reflow and captions — and what remains: a manual screen-reader review and audio description for the webinar and the SC26 talk. On the 79 applicable RGAA 4.1 criteria it reports 77 compliant, and calls the result a partial audit rather than a certification.',
+      fr: 'La déclaration liste ce que l’audit d’octobre 2026 a vérifié — contrastes, structure des titres, parcours au clavier, formulaires, adaptation à la largeur et sous-titres — et ce qui reste à faire : une revue manuelle avec lecteur d’écran et l’audiodescription du webinaire et de la conférence SC26. Sur les 79 critères RGAA 4.1 applicables, 77 sont conformes, et la page parle d’un audit partiel, non d’une certification.',
     },
     dateModified: noPageDate,
   },

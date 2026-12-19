@@ -141,7 +141,9 @@ export function ArticlePage({ articleId }: { articleId: string }) {
           ? videoItems.find((item) => item.id === 'astronomy-hackathon')
           : article.id === 'mcp-server-software-ontology'
             ? videoItems.find((item) => item.id === 'mcp-demo-video')
-            : undefined
+            : article.id === 'exascale-astronomy-cybersecurity'
+              ? videoItems.find((item) => item.id === 'sc26-talk')
+              : undefined
 
   return (
     <main className="article-page" id="main-content" tabIndex={-1}>
@@ -206,7 +208,7 @@ export function ArticlePage({ articleId }: { articleId: string }) {
                     <video
                       controls
                       playsInline
-                      poster={video.image}
+                      poster={video.poster ?? video.image}
                       preload="metadata"
                       src={video.src}
                     >

@@ -1,0 +1,570 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:04.710
+And we have Mathis from the University of
+Rennes
+
+00:00:04.801 --> 00:00:07.770
+presenting on Enabling Radio Astronomy to
+Use French Supercomputers.
+
+00:00:17.760 --> 00:00:21.540
+[inaudible] Yeah, okay.
+
+00:00:22.530 --> 00:00:26.940
+So, hello everyone. My name is Mathis. A
+quick confession before we begin.
+
+00:00:27.151 --> 00:00:29.701
+I’m French, so you will probably hear it.
+
+00:00:31.080 --> 00:00:36.210
+So today I will present Enabling Radio
+Astronomy to Use French Supercomputers.
+
+00:00:36.240 --> 00:00:41.970
+Thank you, François, my advisor, and also
+Benjamin, who helped
+
+00:00:42.000 --> 00:00:44.700
+me to get it into production.
+
+00:00:44.820 --> 00:00:50.580
+So basically, the context is
+next-generation radio telescopes,
+
+00:00:50.731 --> 00:00:56.520
+such as the SKA, the Square Kilometre
+Array, will produce exascale volumes
+
+00:00:56.610 --> 00:00:58.981
+of data that need the processing of
+national HPC.
+
+00:00:59.821 --> 00:01:04.651
+And our case study is LOFAR, which is the
+Low-Frequency Array.
+
+00:01:04.801 --> 00:01:07.350
+This is the European SKA pathfinder.
+
+00:01:08.100 --> 00:01:12.510
+And the DDF Pipeline is one of the data
+processing tools,
+
+00:01:13.770 --> 00:01:17.910
+which is a community-based application
+that generates sky images.
+
+00:01:18.571 --> 00:01:22.650
+And here is the friction. They
+traditionally used
+
+00:01:24.120 --> 00:01:28.290
+shared model access to their local
+clusters.
+
+00:01:28.410 --> 00:01:32.430
+So basically they have one account for
+multiple users.
+
+00:01:33.240 --> 00:01:38.820
+But if they want to use French
+supercomputers,
+
+00:01:38.940 --> 00:01:43.680
+because of the cybersecurity regulations,
+called the ZRR — Zone à Régime Restrictif.
+
+00:01:43.740 --> 00:01:48.150
+This is a restricted area. This is one
+person per account.
+
+00:01:48.810 --> 00:01:53.310
+So what we did is remove this friction.
+
+00:01:54.990 --> 00:01:57.540
+But what exactly does the ZRR
+
+00:01:59.820 --> 00:02:02.670
+imply? So basically, there were many
+points.
+
+00:02:03.510 --> 00:02:07.650
+The first one is nominative access and
+personal responsibility.
+
+00:02:08.280 --> 00:02:11.220
+These two points
+
+00:02:11.220 --> 00:02:15.421
+are incompatible with the shared or
+delegated use of resources.
+
+00:02:16.680 --> 00:02:20.400
+And there are many points about
+traceability and data
+
+00:02:20.490 --> 00:02:25.860
+transfers that you have to make traceable,
+
+00:02:25.921 --> 00:02:31.080
+and they implement it through a whitelist,
+an HPC whitelist.
+
+00:02:31.650 --> 00:02:37.380
+So basically, today’s rule is that the
+user and the executor identity
+
+00:02:37.860 --> 00:02:43.260
+have to be the same. And on top of that,
+you have the classical
+
+00:02:43.470 --> 00:02:49.260
+HPC constraints. That is, for example, for
+astrophysicists it is difficult
+
+00:02:49.290 --> 00:02:55.260
+to size through SLURM. There are these job
+time limits, which are an issue
+
+00:02:55.320 --> 00:02:59.400
+on the Adastra supercomputer — set to 24
+hours.
+
+00:03:00.090 --> 00:03:05.580
+And, of course, the internet access is
+restricted to login nodes.
+
+00:03:07.230 --> 00:03:12.480
+So basically, there are many solutions
+that exist. The best one is Globus.
+
+00:03:12.629 --> 00:03:14.820
+This is really cool. But the thing is,
+
+00:03:16.230 --> 00:03:21.781
+metadata are hosted in AWS. So for these
+points,
+
+00:03:22.680 --> 00:03:26.550
+this may raise cybersecurity regulation
+
+00:03:27.900 --> 00:03:32.400
+concerns because of the CLOUD Act. So
+that’s why we can’t use Globus.
+
+00:03:33.060 --> 00:03:35.490
+And the second one is LOFAR as a Service.
+
+00:03:35.880 --> 00:03:41.460
+So basically, this is a portal-based
+platform that allows
+
+00:03:41.851 --> 00:03:47.220
+astrophysicists to connect to a website
+and then have access to their
+
+00:03:47.791 --> 00:03:51.480
+compute resources and their scientific
+applications.
+
+00:03:52.201 --> 00:03:57.900
+But this one was built on the grid. So
+what we did is to extend this platform
+
+00:03:58.440 --> 00:04:02.130
+to the French HPC landscape.
+
+00:04:02.130 --> 00:04:08.370
+So the approach is to make named service
+accounts,
+
+00:04:09.781 --> 00:04:15.120
+which are HPC accounts owned by a
+maintainer, and it permits the
+
+00:04:15.180 --> 00:04:18.601
+delegated use. So this is under discussion
+with the French
+
+00:04:20.190 --> 00:04:24.510
+HPC stakeholders, but we have the green
+light today.
+
+00:04:25.201 --> 00:04:31.170
+And the maintainer is, yes, the HPC
+experts from the community who will
+
+00:04:31.230 --> 00:04:37.080
+deploy the code, maintain it, and have the
+responsibility
+
+00:04:37.230 --> 00:04:41.580
+for the users’ experiments. And the user
+is identified
+
+00:04:43.170 --> 00:04:48.870
+by a federation, and all the
+accountability and the access
+
+00:04:49.020 --> 00:04:52.620
+is made from a whitelist managed by the
+maintainer.
+
+00:04:54.300 --> 00:05:00.150
+So here the key is to separate the user’s
+identity from the executor identity.
+
+00:05:01.740 --> 00:05:04.591
+About the architecture, so the framework
+is about…
+
+00:05:04.980 --> 00:05:07.890
+So basically, the purple box is the user.
+
+00:05:08.160 --> 00:05:13.020
+It will connect through our website or the
+API, and
+
+00:05:13.860 --> 00:05:17.790
+it’s like kind of a Netflix of scientific
+applications.
+
+00:05:17.850 --> 00:05:21.031
+So we can choose
+
+00:05:21.031 --> 00:05:24.660
+the application that they want to study
+galaxies or pulsars, et cetera.
+
+00:05:25.110 --> 00:05:27.781
+They choose the application that they
+want.
+
+00:05:27.781 --> 00:05:31.860
+Then they can conduct their own scenario.
+They can choose the parameters.
+
+00:05:32.730 --> 00:05:35.790
+So this is Application Microservices.
+
+00:05:35.880 --> 00:05:39.270
+That is a catalogue of applications as a
+service.
+
+00:05:39.930 --> 00:05:42.781
+And it permits the launch-and-forget.
+
+00:05:42.810 --> 00:05:45.810
+And this is really important when you have
+
+00:05:45.810 --> 00:05:51.690
+long-running execution times. And
+ephemeral buffers for the transient
+
+00:05:51.750 --> 00:05:54.810
+data logistics. It’s kind of the Globus
+transfer stack.
+
+00:05:55.620 --> 00:06:01.591
+And at the end, so when the user specifies
+which scientific application
+
+00:06:01.650 --> 00:06:04.201
+they want to use, then click on play.
+
+00:06:04.650 --> 00:06:08.610
+And at the other end, we have the
+maintainer that will have
+
+00:06:09.960 --> 00:06:15.150
+a runner that will pull the jobs from the
+API, check the whitelist, and execute the
+
+00:06:15.210 --> 00:06:20.610
+tasks on the HPC centres and retrieve the
+results from the API.
+
+00:06:21.630 --> 00:06:24.869
+And here’s the case study. This is the DDF
+Pipeline.
+
+00:06:24.930 --> 00:06:29.460
+This is a composite application made of
+DDFacet for imaging.
+
+00:06:29.610 --> 00:06:35.100
+We can see different steps of imaging and
+killMS for the calibration.
+
+00:06:35.701 --> 00:06:38.670
+So one pixel is one galaxy, so this is
+big.
+
+00:06:39.780 --> 00:06:45.660
+And so it processes radio-telescope
+antenna data, which is waves, and we have
+
+00:06:45.690 --> 00:06:51.750
+to convert it to sky images in pixels. So
+basically,
+
+00:06:56.670 --> 00:07:02.341
+realistic execution is about 400 GB of
+
+00:07:02.401 --> 00:07:08.160
+memory. It’s 69 hours of processing, and
+
+00:07:09.061 --> 00:07:13.530
+it’s less than 40 GB of compressed data to
+
+00:07:14.790 --> 00:07:20.701
+600 GB of working data. So we have to
+think about it.
+
+00:07:21.300 --> 00:07:24.630
+And so we made a parallel version of this
+
+00:07:25.890 --> 00:07:30.901
+pipeline, co-developed with the French SKA
+contribution, which is the
+
+00:07:31.081 --> 00:07:33.510
+ECLAT joint laboratory.
+
+00:07:33.510 --> 00:07:38.970
+So about the numbers. So I compared
+different
+
+00:07:40.410 --> 00:07:45.570
+facilities that astrophysicists from
+Europe have access to.
+
+00:07:46.020 --> 00:07:51.151
+So the first one is SURFsara. This is the
+reference
+
+00:07:53.430 --> 00:07:59.341
+site for the LOFAR facility. There is
+EOSC, which is the European
+
+00:08:00.030 --> 00:08:04.530
+Initiative for Science Cloud, and there is
+the CNRS. This is an alternative.
+
+00:08:06.240 --> 00:08:11.250
+So basically, when you see the numbers,
+it’s OK for the LOFAR data, but
+
+00:08:11.370 --> 00:08:17.040
+it’s not OK for the SKA data. So
+basically, they will
+
+00:08:17.910 --> 00:08:23.341
+build an internal network, so it will be
+OK, but they have to do that.
+
+00:08:24.510 --> 00:08:29.760
+And for the parallel version of the DDF
+Pipeline, so we
+
+00:08:30.510 --> 00:08:34.380
+have the scaling up to the Jean Zay
+supercomputer, which is the biggest one in
+
+00:08:34.470 --> 00:08:40.350
+France. It went from one node, from an
+execution of 68 hours of
+
+00:08:40.440 --> 00:08:46.260
+execution, to 8.7 hours for 24 nodes
+
+00:08:46.350 --> 00:08:51.690
+of allocation. The most important here is
+we have now a one-on-one ratio between
+
+00:08:51.720 --> 00:08:55.561
+the observation data from the radio
+telescope and the processing.
+
+00:08:55.740 --> 00:09:01.710
+And it’s really important for the SKA
+facilities because storage, this
+
+00:09:01.770 --> 00:09:04.020
+is money. So we have to think about it.
+
+00:09:05.982 --> 00:09:09.012
+And the consequences — there are many of
+them.
+
+00:09:09.042 --> 00:09:14.652
+The first one is we put all the pressure
+on the maintainer or maintainers.
+
+00:09:14.832 --> 00:09:20.442
+So we have to help the maintainer. For
+example, the developer can make better
+
+00:09:20.502 --> 00:09:25.182
+documentation and help deploy the code on
+the supercomputers.
+
+00:09:26.262 --> 00:09:31.002
+There is this question about quality of
+service because we think about
+
+00:09:32.412 --> 00:09:34.932
+an account that will be shared with the
+community.
+
+00:09:35.383 --> 00:09:38.292
+So there is the fair-share policy that we
+have to think about
+
+00:09:39.613 --> 00:09:43.392
+for supercomputers that are shared-access
+
+00:09:44.592 --> 00:09:50.322
+infrastructure. There is storage too,
+because this is hundreds of GB
+
+00:09:50.442 --> 00:09:55.242
+per run, and if we have thousands and many
+users,
+
+00:09:56.712 --> 00:09:59.892
+we have to think about what we
+
+00:10:02.863 --> 00:10:06.252
+store, how long, et cetera. So there is
+this question.
+
+00:10:06.762 --> 00:10:08.772
+And also the reproducibility that
+
+00:10:10.032 --> 00:10:15.762
+was discussed before. It’s impossible
+today to make step-by-step
+
+00:10:16.272 --> 00:10:21.222
+reproducibility. We are thinking about a
+full workflow at the workflow
+
+00:10:21.282 --> 00:10:26.022
+layer, such as keeping inputs, parameters,
+and environment
+
+00:10:27.192 --> 00:10:33.162
+information. So the conclusion is, we
+validated this framework, and
+
+00:10:33.222 --> 00:10:38.322
+we served the DDF Pipeline as a service on
+the Jean Zay supercomputer end-to-end.
+
+00:10:39.042 --> 00:10:44.142
+And we validated our cross-centre
+execution on both French
+
+00:10:44.292 --> 00:10:50.262
+supercomputers. The first one is Intel
+CPUs, and the second one is AMD.
+
+00:10:50.322 --> 00:10:56.142
+It’s interesting. And so we will extend
+the other services of the DDF
+
+00:10:56.172 --> 00:11:01.092
+Pipeline to Adastra and another one, which
+is the Joliot-Curie supercomputer.
+
+00:11:02.262 --> 00:11:04.400
+So, merci.
+
+00:11:04.600 --> 00:11:10.700
+[Applause]
+
+00:11:10.842 --> 00:11:13.000
+Thank you, Mathis. Questions?
+
+00:11:16.602 --> 00:11:21.432
+I hope the audio is better now. Hi. Yeah,
+I think so. Thanks for the talk.
+
+00:11:22.212 --> 00:11:26.000
+Real quick question: how hard was it to
+convince the French authorities
+
+00:11:26.000 --> 00:11:29.082
+that your approach was compliant?
+
+00:11:29.383 --> 00:11:31.452
+Sorry, there was an echo. I don’t
+understand.
+
+00:11:32.172 --> 00:11:35.000
+How hard was it to convince the French
+authorities
+
+00:11:35.000 --> 00:11:39.372
+that your approach was compliant with the
+regulations?
+
+00:11:39.912 --> 00:11:45.672
+Oh, from the French HPC centres? So
+basically, we have the cybersecurity
+
+00:11:45.732 --> 00:11:48.192
+guy in our team, so that helps.
+
+00:11:48.300 --> 00:11:51.800
+[Laughter]
+
+00:11:54.222 --> 00:11:58.182
+Had an inside man. I’m sorry.
+
+00:11:58.182 --> 00:12:01.212
+Yeah. Do you think it will be applied also
+for… [inaudible]?
+
+00:12:01.872 --> 00:12:06.282
+Yeah. We will extend to it, yeah. This is
+the plan, yeah. BSC, et cetera.
+
+00:12:06.372 --> 00:12:08.832
+So we will try to discuss with that, yeah.
+
+00:12:09.672 --> 00:12:14.682
+Because this stack, we can put on top of
+it Galaxy — we made it — and we can put
+
+00:12:15.042 --> 00:12:18.641
+Pegasus as well. The goal is to make it
+accessible. So yeah.
+
+00:12:19.571 --> 00:12:22.962
+Yeah. Does this also support automated…
+I’m sorry, maybe…
+
+00:12:24.912 --> 00:12:28.000
+You have time. Go ahead.
+
+00:12:28.000 --> 00:12:31.800
+You can also automate workflows in the HPC
+centre,
+
+00:12:31.800 --> 00:12:35.592
+not only extend it, but also run through
+some runners in the HPC centre?
+
+00:12:37.062 --> 00:12:40.302
+Yeah. This is the case. Yeah. This is
+automated. So yeah.
+
+00:12:42.883 --> 00:12:44.980
+Thank you, Mathis. Thank you. Thank you.
+
+00:12:45.200 --> 00:12:49.000
+[Applause]

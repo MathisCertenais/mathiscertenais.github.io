@@ -5,6 +5,7 @@ import type {
   ResearchChapter,
   ResearchFigure,
   ResearchPerspective,
+  VideoCaption,
   VideoItem,
 } from './en.ts'
 import { articleItems as englishArticles, videoItems as englishVideos } from './en.ts'
@@ -233,13 +234,22 @@ export const researchApplications = {
 } as const
 
 /**
- * Les vidéos. Seuls le titre et le chapeau sont traduits : tout le reste —
- * adresse, vignette, type, source — est hérité de l'entrée anglaise, pour qu'il
- * ne puisse pas diverger.
+ * Les vidéos. Titre, chapeau et transcription sont traduits ; les pistes de
+ * sous-titres, l'adresse de la fiche et celle de la transcription peuvent être
+ * surchargées pour la langue de la page. Le reste — vignette, type, source —
+ * est hérité de l'entrée anglaise, pour qu'il ne puisse pas diverger.
  */
 const videoTranslations: Record<
   string,
-  { description: string; shortTitle: string; title: string; transcript?: string }
+  {
+    captions?: VideoCaption[]
+    description: string
+    externalHref?: string
+    shortTitle: string
+    title: string
+    transcript?: string
+    transcriptHref?: string
+  }
 > = {
   'astronomy-hackathon': {
     description: 'Les temps forts d’un événement de recherche collaboratif d’ECLAT à Rennes.',
@@ -247,10 +257,15 @@ const videoTranslations: Record<
     title: 'Événement : hackathon international de radioastronomie',
   },
   'eclat-interview': {
+    captions: [
+      { src: '/captions/eclat-interview.en.vtt', lang: 'en', label: 'English' },
+      { src: '/captions/eclat-interview.fr.vtt', lang: 'fr', label: 'Français', default: true },
+    ],
     description:
       'Un entretien ECLAT sur le parcours de Mathis, sa recherche doctorale et son travail multidisciplinaire.',
     shortTitle: 'Entretien',
     title: 'Entretien : au cœur de la logistique des données pour la radioastronomie',
+    transcriptHref: '/captions/eclat-interview.fr.txt',
   },
   'hpc-service-webinar': {
     description:
@@ -267,6 +282,32 @@ const videoTranslations: Record<
       'Démonstration : un serveur MCP qui expose la carte de connaissances structurée du logiciel DDF Pipeline',
     transcript:
       'Cette démonstration ne comporte pas de commentaire parlé. Une question en langage naturel est saisie dans un assistant connecté au serveur MCP — par exemple « Comment changer la taille de l’image en pixels ? ». Le serveur interroge la carte de connaissances structurée du DDF Pipeline et renvoie les nœuds de paramètres les plus pertinents : image.imsize (entier, valeur par défaut 20000, « Image size in pixels »), image.cellsize (flottant, 1.5, « Pixel size in arcsec »), machine.NCPU_DDF (processeurs, sélectionné automatiquement si non renseigné) et masking.tgss_radius (8.0). Chaque réponse est ancrée dans le code réel du logiciel : aucun paramètre n’est inventé.',
+  },
+  'sc26-pitch': {
+    captions: [
+      { src: '/captions/sc26-pitch.en.vtt', lang: 'en', label: 'English' },
+      { src: '/captions/sc26-pitch.fr.vtt', lang: 'fr', label: 'Français', default: true },
+    ],
+    description:
+      'Un pitch de 86 secondes, enregistré à Chicago, pour ouvrir les supercalculateurs français à la radioastronomie.',
+    externalHref: '/fr/insights/exascale-astronomy-cybersecurity',
+    shortTitle: 'Pitch SC26',
+    title: 'Pitch : ouvrir les supercalculateurs français à la radioastronomie à SC26',
+    transcript:
+      'Bonjour à tous, aujourd’hui je suis à Chicago et j’ai présenté mon travail à la Supercomputing Conference pour permettre à la radioastronomie d’utiliser les supercalculateurs français. Les radiotélescopes de nouvelle génération, comme le SKA, produiront des volumes de données exascale que les centres nationaux de calcul intensif devront traiter. Les astrophysiciens utilisent traditionnellement des grappes locales avec des modèles d’accès partagés, autrement dit un seul compte pour plusieurs utilisateurs. En revanche, les supercalculateurs français sont classés actifs stratégiques nationaux, et la réglementation de cybersécurité impose un compte par personne. Nous supprimons aujourd’hui cette friction en exposant les applications scientifiques comme un service. C’est le Netflix pour l’astronomie. Aujourd’hui, des astronomes d’Afrique du Sud, d’Angleterre et de France peuvent se connecter à notre site, et choisir l’application scientifique qu’ils veulent utiliser pour étudier les galaxies, les pulsars, les trous noirs. Ils peuvent ajuster les paramètres de l’application et appuyer sur lecture. Et c’est tout. Fini de se soucier de la complexité du calcul haute performance.',
+  },
+  'sc26-talk': {
+    captions: [
+      { src: '/captions/sc26-talk.en.vtt', lang: 'en', label: 'English' },
+      { src: '/captions/sc26-talk.fr.vtt', lang: 'fr', label: 'Français', default: true },
+    ],
+    description:
+      'La vidéo de 12 min 49 : la présentation de l’article SC26 WORKS 2026, suivie des questions du public.',
+    externalHref: '/fr/insights/exascale-astronomy-cybersecurity',
+    shortTitle: 'Conférence SC26',
+    title:
+      'Conférence : ouvrir les supercalculateurs français à la radioastronomie (SC26 WORKS 2026)',
+    transcriptHref: '/captions/sc26-talk.fr.txt',
   },
 }
 
@@ -1748,7 +1789,7 @@ export const accessibilityPage = {
     heading: 'L’accessibilité fait partie du travail, elle n’est pas un ajout.',
     paragraphs: [
       'Le site repose sur du HTML sémantique, un focus visible, un lien d’évitement et des landmarks. Les couleurs ont été choisies pour respecter le contraste AA dans les thèmes clair et sombre.',
-      'Les vidéos proposent des sous-titres synchronisés lorsque la source le permet, et une alternative textuelle pour la démonstration muette. Les animations sont réduites si le visiteur le demande.',
+      'Les vidéos proposent des sous-titres synchronisés lorsque la source le permet, et une alternative textuelle pour la démonstration muette. Les sous-titres ajoutés pour le site sont relus ou traduits à la main à partir de transcriptions automatiques ou de sous-titres sources. Les animations sont réduites si le visiteur le demande.',
     ],
   },
   verified: {
@@ -1760,7 +1801,7 @@ export const accessibilityPage = {
       'Accès au clavier, focus visible, lien d’évitement, page actuelle marquée par aria-current, et gestion du focus dans les menus et les dialogues (WCAG 2.1.1, 2.4.3, 2.4.7).',
       'Champs de formulaire étiquetés, obligatoires indiqués, messages d’erreur en ligne et région de statut, avec des textes alternatifs descriptifs pour les images (WCAG 1.1.1, 3.3.1, 3.3.2, 3.3.3).',
       'Reflow sans défilement horizontal à 320 px, texte à 200 % et espacement du texte WCAG (WCAG 1.4.10, 1.4.12).',
-      'Sous-titres et transcriptions pour l’entretien, le hackathon et le webinaire, alternative textuelle pour la démo MCP muette, et sous-titres natifs du lecteur PeerTube (WCAG 1.2.2).',
+      'Sous-titres et transcriptions pour l’entretien, le hackathon, le webinaire et les deux vidéos SC26, avec des sous-titres en anglais et en français pour l’entretien et les deux vidéos SC26 ; alternative textuelle pour la démo MCP muette ; et sous-titres natifs du lecteur PeerTube (WCAG 1.2.2).',
       'Avertissement avant l’ouverture d’un nouvel onglet (RGAA 13.2).',
     ],
   },
@@ -1769,9 +1810,10 @@ export const accessibilityPage = {
     heading: 'Ce qui reste à tester ou à améliorer.',
     items: [
       'Le zoom navigateur à 200 % et une revue complète avec lecteur d’écran restent à valider manuellement.',
-      'L’audiodescription des diapositives du webinaire reste à valider.',
+      'L’audiodescription des diapositives du webinaire et de la conférence SC26 reste à valider.',
       'Les contenus tiers (LinkedIn, PeerTube) ont leur propre accessibilité, que ce site ne maîtrise pas.',
       'La transcription du webinaire est automatique ; les noms propres et termes techniques ont été relus, mais une validation humaine reste recommandée.',
+      'Les sous-titres et transcriptions SC26 sont relus ou traduits à la main à partir de transcriptions automatiques ; les passages inaudibles sont signalés par [inaudible].',
     ],
   },
   audit: {
@@ -1780,7 +1822,7 @@ export const accessibilityPage = {
     paragraphs: [
       'Octobre 2026 — audit automatique avec axe-core (WCAG 2.1 A/AA) sur neuf routes, thèmes clair et sombre, desktop et mobile : aucune violation.',
       'Les vérifications manuelles ont porté sur le contraste, la structure des titres, la navigation, les formulaires (champs obligatoires, erreurs en ligne, focus), les images, la langue, le reflow, le texte à 200 %, l’espacement du texte et l’avertissement de nouvel onglet. Il s’agit d’un audit partiel, pas d’une certification RGAA complète.',
-      'Sur les 79 critères applicables du RGAA 4.1.2, 77 sont conformes et 2 restent à valider (audiodescription du webinaire) : taux de conformité de 97,5 %. 27 critères ne s’appliquent pas.',
+      'Sur les 79 critères applicables du RGAA 4.1.2, 77 sont conformes et 2 restent à valider (audiodescription du webinaire et de la conférence SC26) : taux de conformité de 97,5 %. 27 critères ne s’appliquent pas.',
     ],
   },
   contact: {
@@ -1813,7 +1855,7 @@ export const writingPage = {
 export const videosPage = {
   eyebrow: 'Vidéos',
   intro:
-    'Entretiens, webinaires et événements de recherche collaboratifs issus du travail de Mathis avec ECLAT et la communauté radioastronomique.',
+    'Entretiens, webinaires, conférences, pitchs et événements de recherche collaboratifs issus du travail de Mathis avec ECLAT et la communauté radioastronomique.',
   sectionHeading: 'À regarder et à écouter',
   title: 'La recherche, expliquée en contexte.',
 } as const

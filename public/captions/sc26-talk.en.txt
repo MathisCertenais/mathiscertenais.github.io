@@ -1,0 +1,155 @@
+Transcript — Talk: Enabling Radio Astronomy to Use French Supercomputers (SC26 WORKS 2026)
+
+
+[00:00] Host: And we have Mathis from the University of Rennes
+[00:04] presenting on Enabling Radio Astronomy to Use French Supercomputers.
+[00:17] [inaudible] Yeah, okay.
+[00:22] So, hello everyone. My name is Mathis. A quick confession before we begin.
+[00:27] I’m French, so you will probably hear it.
+[00:31] So today I will present Enabling Radio Astronomy to Use French Supercomputers.
+[00:36] Thank you, François, my advisor, and also Benjamin, who helped
+[00:42] me to get it into production.
+[00:44] So basically, the context is next-generation radio telescopes,
+[00:50] such as the SKA, the Square Kilometre Array, will produce exascale volumes
+[00:56] of data that need the processing of national HPC.
+[00:59] And our case study is LOFAR, which is the Low-Frequency Array.
+[01:04] This is the European SKA pathfinder.
+[01:08] And the DDF Pipeline is one of the data processing tools,
+[01:13] which is a community-based application that generates sky images.
+[01:18] And here is the friction. They traditionally used
+[01:24] shared model access to their local clusters.
+[01:28] So basically they have one account for multiple users.
+[01:33] But if they want to use French supercomputers,
+[01:38] because of the cybersecurity regulations, called the ZRR — Zone à Régime Restrictif.
+[01:43] This is a restricted area. This is one person per account.
+[01:48] So what we did is remove this friction.
+[01:54] But what exactly does the ZRR
+[01:59] imply? So basically, there were many points.
+[02:03] The first one is nominative access and personal responsibility.
+[02:08] These two points
+[02:11] are incompatible with the shared or delegated use of resources.
+[02:16] And there are many points about traceability and data
+[02:20] transfers that you have to make traceable,
+[02:25] and they implement it through a whitelist, an HPC whitelist.
+[02:31] So basically, today’s rule is that the user and the executor identity
+[02:37] have to be the same. And on top of that, you have the classical
+[02:43] HPC constraints. That is, for example, for astrophysicists it is difficult
+[02:49] to size through SLURM. There are these job time limits, which are an issue
+[02:55] on the Adastra supercomputer — set to 24 hours.
+[03:00] And, of course, the internet access is restricted to login nodes.
+[03:07] So basically, there are many solutions that exist. The best one is Globus.
+[03:12] This is really cool. But the thing is,
+[03:16] metadata are hosted in AWS. So for these points,
+[03:22] this may raise cybersecurity regulation
+[03:27] concerns because of the CLOUD Act. So that’s why we can’t use Globus.
+[03:33] And the second one is LOFAR as a Service.
+[03:35] So basically, this is a portal-based platform that allows
+[03:41] astrophysicists to connect to a website and then have access to their
+[03:47] compute resources and their scientific applications.
+[03:52] But this one was built on the grid. So what we did is to extend this platform
+[03:58] to the French HPC landscape.
+[04:02] So the approach is to make named service accounts,
+[04:09] which are HPC accounts owned by a maintainer, and it permits the
+[04:15] delegated use. So this is under discussion with the French
+[04:20] HPC stakeholders, but we have the green light today.
+[04:25] And the maintainer is, yes, the HPC experts from the community who will
+[04:31] deploy the code, maintain it, and have the responsibility
+[04:37] for the users’ experiments. And the user is identified
+[04:43] by a federation, and all the accountability and the access
+[04:49] is made from a whitelist managed by the maintainer.
+[04:54] So here the key is to separate the user’s identity from the executor identity.
+[05:01] About the architecture, so the framework is about…
+[05:04] So basically, the purple box is the user.
+[05:08] It will connect through our website or the API, and
+[05:13] it’s like kind of a Netflix of scientific applications.
+[05:17] So we can choose
+[05:21] the application that they want to study galaxies or pulsars, et cetera.
+[05:25] They choose the application that they want.
+[05:27] Then they can conduct their own scenario. They can choose the parameters.
+[05:32] So this is Application Microservices.
+[05:35] That is a catalogue of applications as a service.
+[05:39] And it permits the launch-and-forget.
+[05:42] And this is really important when you have
+[05:45] long-running execution times. And ephemeral buffers for the transient
+[05:51] data logistics. It’s kind of the Globus transfer stack.
+[05:55] And at the end, so when the user specifies which scientific application
+[06:01] they want to use, then click on play.
+[06:04] And at the other end, we have the maintainer that will have
+[06:09] a runner that will pull the jobs from the API, check the whitelist, and execute the
+[06:15] tasks on the HPC centres and retrieve the results from the API.
+[06:21] And here’s the case study. This is the DDF Pipeline.
+[06:24] This is a composite application made of DDFacet for imaging.
+[06:29] We can see different steps of imaging and killMS for the calibration.
+[06:35] So one pixel is one galaxy, so this is big.
+[06:39] And so it processes radio-telescope antenna data, which is waves, and we have
+[06:45] to convert it to sky images in pixels. So basically,
+[06:56] realistic execution is about 400 GB of
+[07:02] memory. It’s 69 hours of processing, and
+[07:09] it’s less than 40 GB of compressed data to
+[07:14] 600 GB of working data. So we have to think about it.
+[07:21] And so we made a parallel version of this
+[07:25] pipeline, co-developed with the French SKA contribution, which is the
+[07:31] ECLAT joint laboratory.
+[07:33] So about the numbers. So I compared different
+[07:40] facilities that astrophysicists from Europe have access to.
+[07:46] So the first one is SURFsara. This is the reference
+[07:53] site for the LOFAR facility. There is EOSC, which is the European
+[08:00] Initiative for Science Cloud, and there is the CNRS. This is an alternative.
+[08:06] So basically, when you see the numbers, it’s OK for the LOFAR data, but
+[08:11] it’s not OK for the SKA data. So basically, they will
+[08:17] build an internal network, so it will be OK, but they have to do that.
+[08:24] And for the parallel version of the DDF Pipeline, so we
+[08:30] have the scaling up to the Jean Zay supercomputer, which is the biggest one in
+[08:34] France. It went from one node, from an execution of 68 hours of
+[08:40] execution, to 8.7 hours for 24 nodes
+[08:46] of allocation. The most important here is we have now a one-on-one ratio between
+[08:51] the observation data from the radio telescope and the processing.
+[08:55] And it’s really important for the SKA facilities because storage, this
+[09:01] is money. So we have to think about it.
+[09:05] And the consequences — there are many of them.
+[09:09] The first one is we put all the pressure on the maintainer or maintainers.
+[09:14] So we have to help the maintainer. For example, the developer can make better
+[09:20] documentation and help deploy the code on the supercomputers.
+[09:26] There is this question about quality of service because we think about
+[09:32] an account that will be shared with the community.
+[09:35] So there is the fair-share policy that we have to think about
+[09:39] for supercomputers that are shared-access
+[09:44] infrastructure. There is storage too, because this is hundreds of GB
+[09:50] per run, and if we have thousands and many users,
+[09:56] we have to think about what we
+[10:02] store, how long, et cetera. So there is this question.
+[10:06] And also the reproducibility that
+[10:10] was discussed before. It’s impossible today to make step-by-step
+[10:16] reproducibility. We are thinking about a full workflow at the workflow
+[10:21] layer, such as keeping inputs, parameters, and environment
+[10:27] information. So the conclusion is, we validated this framework, and
+[10:33] we served the DDF Pipeline as a service on the Jean Zay supercomputer end-to-end.
+[10:39] And we validated our cross-centre execution on both French
+[10:44] supercomputers. The first one is Intel CPUs, and the second one is AMD.
+[10:50] It’s interesting. And so we will extend the other services of the DDF
+[10:56] Pipeline to Adastra and another one, which is the Joliot-Curie supercomputer.
+[11:02] So, merci.
+[11:04] [Applause]
+[11:10] Host: Thank you, Mathis. Questions?
+[11:16] I hope the audio is better now. Hi. Yeah, I think so. Thanks for the talk.
+[11:22] Q: Real quick question: how hard was it to convince the French authorities
+[11:26] that your approach was compliant?
+[11:29] A: Sorry, there was an echo. I don’t understand.
+[11:32] Q: How hard was it to convince the French authorities
+[11:35] that your approach was compliant with the regulations?
+[11:39] A: Oh, from the French HPC centres? So basically, we have the cybersecurity
+[11:45] guy in our team, so that helps.
+[11:48] [Laughter]
+[11:54] Had an inside man. I’m sorry.
+[11:58] Q: Yeah. Do you think it will be applied also for… [inaudible]?
+[12:01] A: Yeah. We will extend to it, yeah. This is the plan, yeah. BSC, et cetera.
+[12:06] A: So we will try to discuss with that, yeah.
+[12:09] A: Because this stack, we can put on top of it Galaxy — we made it — and we can put
+[12:15] A: Pegasus as well. The goal is to make it accessible. So yeah.
+[12:19] Q: Yeah. Does this also support automated… I’m sorry, maybe…
+[12:24] Host: You have time. Go ahead.
+[12:28] Q: You can also automate workflows in the HPC centre,
+[12:31] Q: not only extend it, but also run through some runners in the HPC centre?
+[12:37] A: Yeah. This is the case. Yeah. This is automated. So yeah.
+[12:42] Host: Thank you, Mathis. Thank you. Thank you.
+[12:45] [Applause]

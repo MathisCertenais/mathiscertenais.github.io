@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.030 --> 00:00:03.950
+Bonjour à tous, aujourd’hui je suis à
+Chicago
+
+00:00:03.950 --> 00:00:08.340
+et j’ai présenté mon travail à la
+Supercomputing Conference
+
+00:00:08.370 --> 00:00:13.880
+pour permettre à la radioastronomie
+d’utiliser les supercalculateurs français.
+
+00:00:13.900 --> 00:00:19.120
+Les radiotélescopes de nouvelle
+génération, comme le SKA,
+
+00:00:19.120 --> 00:00:22.600
+produiront des volumes de données exascale
+
+00:00:22.630 --> 00:00:28.600
+que les centres nationaux de calcul
+intensif devront traiter.
+
+00:00:28.660 --> 00:00:32.300
+Les astrophysiciens utilisent
+traditionnellement
+
+00:00:32.300 --> 00:00:36.160
+des grappes locales avec des modèles
+d’accès partagés,
+
+00:00:36.180 --> 00:00:40.600
+autrement dit un seul compte pour
+plusieurs utilisateurs.
+
+00:00:40.620 --> 00:00:44.500
+En revanche, les supercalculateurs
+français
+
+00:00:44.500 --> 00:00:48.400
+sont classés actifs stratégiques
+nationaux,
+
+00:00:48.420 --> 00:00:54.120
+et la réglementation de cybersécurité
+impose un compte par personne.
+
+00:00:54.140 --> 00:00:57.300
+Nous supprimons aujourd’hui cette friction
+
+00:00:57.300 --> 00:01:02.400
+en exposant les applications scientifiques
+comme un service.
+
+00:01:02.500 --> 00:01:05.120
+C’est le Netflix pour l’astronomie.
+
+00:01:05.140 --> 00:01:09.000
+Aujourd’hui, des astronomes d’Afrique du
+Sud,
+
+00:01:09.000 --> 00:01:12.240
+d’Angleterre et de France peuvent se
+connecter à notre site,
+
+00:01:12.260 --> 00:01:15.400
+et choisir l’application scientifique
+qu’ils veulent
+
+00:01:15.400 --> 00:01:18.240
+utiliser pour étudier les galaxies, les
+pulsars, les trous noirs.
+
+00:01:18.260 --> 00:01:21.960
+Ils peuvent ajuster les paramètres de
+l’application et appuyer sur lecture.
+
+00:01:21.980 --> 00:01:25.640
+Et c’est tout. Fini de se soucier de la
+complexité du calcul haute performance.

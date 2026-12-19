@@ -85,7 +85,7 @@ export const locales = {
       getInTouch: 'Get in touch',
       exploreResearchArea: 'Explore the research area',
       allVideos: 'All videos',
-      videosIntro: 'Interviews, webinars, and research events exploring scientific data logistics, HPC, and radio astronomy. Select a video to watch it here.',
+      videosIntro: 'Interviews, webinars, talks and pitches from research events, exploring scientific data logistics, high-performance computing, and radio astronomy. Select a video to watch it here.',
       transcript: 'Transcript',
     },
     footer: {
@@ -215,7 +215,7 @@ export const locales = {
       getInTouch: 'Me contacter',
       exploreResearchArea: 'Explorer le domaine de recherche',
       allVideos: 'Toutes les vidéos',
-      videosIntro: 'Entretiens, webinaires et événements de recherche autour de la logistique des données scientifiques, du calcul intensif et de la radioastronomie. Choisissez une vidéo pour la regarder ici.',
+      videosIntro: 'Entretiens, webinaires, conférences et pitchs issus d’événements de recherche, autour de la logistique des données scientifiques, du calcul haute performance et de la radioastronomie. Choisissez une vidéo pour la regarder ici.',
       transcript: 'Transcription',
     },
     footer: {
