@@ -510,8 +510,8 @@ const articleBodies: Record<string, ArticleBlock[]> = {
     },
     {
       type: 'figure',
-      image: '/images/mathis/sc26-europe/group-photo.webp',
-      alt: 'Mathis Certenais avec des collègues du BSC, de Jülich et du PSNC à SC26, à Chicago. Crédit : SC26 Chicago Conference Photos.',
+      image: '/images/mathis/sc26-europe/students.webp',
+      alt: 'Sept participants à SC26 posent devant le mur SC26 à Chicago.',
       caption: 'Représentants de la France (Jean Zay, Adastra, Joliot-Curie, Alice Recoque), de l’Espagne (MareNostrum 5), de l’Allemagne (JUPITER) et de la Pologne (PSNC).',
     },
   ],

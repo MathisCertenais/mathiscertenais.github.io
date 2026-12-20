@@ -107,7 +107,7 @@
   },
   "readingTimeMinutes": 3,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:08c81a9dfe98ae633b2e590feb3a501f6468ec8b8f86d8c6bf10ab3f2f1c8e48",
+  "contentHash": "sha256:ac9078cca72e21ce3221c1c0a324c0203633b92a13b731c24bad58d7f00ae629",
   "body": [
     {
       "type": "paragraph",
@@ -184,8 +184,8 @@
     },
     {
       "type": "figure",
-      "image": "/images/mathis/sc26-europe/group-photo.webp",
-      "alt": "Mathis Certenais with colleagues from BSC, Jülich and PSNC at SC26 in Chicago. Photo: SC26 Chicago Conference Photos.",
+      "image": "/images/mathis/sc26-europe/students.webp",
+      "alt": "Seven SC26 attendees posing in front of the SC26 Chicago backdrop.",
       "caption": "Representatives of France (Jean Zay, Adastra, Joliot-Curie, Alice Recoque), Spain (MareNostrum 5), Germany (JUPITER) and Poland (PSNC)."
     }
   ]
