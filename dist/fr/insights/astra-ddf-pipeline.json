@@ -126,7 +126,7 @@
   },
   "readingTimeMinutes": 4,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:f990bf12bd399284af5354c38b1bb2299264aeff0b40962583b2c6718c530f7a",
+  "contentHash": "sha256:0b98251b2e8f21dc38d3ffc9104b24c6ca9e49023a32c20651275074ccb6cd19",
   "body": [
     {
       "type": "heading",
@@ -229,7 +229,28 @@
     },
     {
       "type": "paragraph",
-      "text": "Pour rendre le DDF Pipeline prêt pour la production du traitement des données du SKA, des efforts ont été menés sur la documentation, des corrections de robustesse multi-nœuds, des tests unitaires et des tests d’intégration sur les supercalculateurs français."
+      "text": "Pour rendre le DDF Pipeline prêt pour la production du traitement des données du SKA, des efforts ont été menés sur la documentation, des corrections de robustesse multi-nœuds, des tests unitaires et des tests d’intégration sur les supercalculateurs français. La documentation est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr), à partir de la [page d’accueil de la documentation](https://ddf.mathiscertenais.com/ddf-pipeline) ; un [rapport d’exécution LoTSS L234026](https://ddf.mathiscertenais.com/fr/reports/lotss-big) distinct publie les mesures assainies des exécutions sur Adastra à 6 nœuds."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Où trouver la documentation"
+    },
+    {
+      "type": "paragraph",
+      "text": "Les pages de documentation sont en anglais. Voici les points d’entrée :"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "[Page d’accueil de la documentation](https://ddf.mathiscertenais.com/ddf-pipeline) — le pilote, DDFacet, killMS, les notes machines et le glossaire.",
+        "[Rapport d’exécution LoTSS L234026](https://ddf.mathiscertenais.com/fr/reports/lotss-big) — mesures assainies d’exécutions distinctes de LoTSS L234026 sur Adastra à 6 nœuds, comparant un et deux rangs MPI par nœud ; le résultat sur 24 nœuds à Jean Zay cité plus haut vient de l’article SC26.",
+        "[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — l’index lisible par machine des pages publiées, pour les humains et les agents d’IA ; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) les concatène.",
+        "[skill.md](https://ddf.mathiscertenais.com/skill.md) — la compétence d’agent qui décrit comment utiliser la documentation.",
+        "[Serveur MCP](https://ddf.mathiscertenais.com/mcp) — la documentation exposée par le Model Context Protocol (Streamable HTTP).",
+        "Chaque page est aussi disponible en Markdown en ajoutant .md à son URL — par exemple [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md)."
+      ]
     }
   ]
 }

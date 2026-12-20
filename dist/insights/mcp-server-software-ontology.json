@@ -90,7 +90,7 @@
   },
   "readingTimeMinutes": 5,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:187813f695e48e28afb133fdd665f58b77985e29be8d50ea72808456384890b4",
+  "contentHash": "sha256:ef6e864919a81a399c768add110838dd43d97edd236b59402f17aa1f321d69e2",
   "body": [
     {
       "type": "heading",
@@ -109,7 +109,7 @@
     },
     {
       "type": "paragraph",
-      "text": "For the developers who maintain the software, these settings are familiar companions. For the community who use it, they are a challenge. The “right” configuration is never **fixed**: it depends on the **volume of input data**, the **computing system** that will perform the processing, and, above all, the **user’s specific needs**. **Documentation alone cannot capture this context.** As a result, this critical knowledge rarely leaves the source code — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — leaving powerful software inaccessible to those who need it most."
+      "text": "For the developers who maintain the software, these settings are familiar companions. For the community who use it, they are a challenge. The “right” configuration is never **fixed**: it depends on the **volume of input data**, the **computing system** that will perform the processing, and, above all, the **user’s specific needs**. **Documentation alone cannot capture this context.** The pipeline’s reference documentation, published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com), includes an options reference. As a result, this critical knowledge rarely leaves the source code — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — leaving powerful software inaccessible to those who need it most."
     },
     {
       "type": "paragraph",
@@ -236,6 +236,26 @@
     {
       "type": "paragraph",
       "text": "Documentation assumes a reader who is willing to dig through pages of text. This system assumes a conversation. By exposing the hidden parameter space of scientific software as something an AI can read and explain, we turn a silent tool into a colleague who knows the codebase — and let scientists spend their time looking at the sky, not at the parameters."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Where the documentation and its agent routes live"
+    },
+    {
+      "type": "paragraph",
+      "text": "The DDF Pipeline documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com), and the site exposes its pages over MCP at [the documentation MCP server](https://ddf.mathiscertenais.com/mcp) — a documentation server, separate from the parameter knowledge-base server described in this article. These are the entry points:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "[MCP server](https://ddf.mathiscertenais.com/mcp) — the documentation exposed over the Model Context Protocol (Streamable HTTP).",
+        "[skill.md](https://ddf.mathiscertenais.com/skill.md) — the agent skill describing how to use the documentation.",
+        "[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — the machine-readable index of the published pages; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) concatenates them.",
+        "[Documentation home](https://ddf.mathiscertenais.com/ddf-pipeline) — the driver, DDFacet, killMS, the machine notes and the glossary.",
+        "Every page is also available as Markdown by appending .md to its URL — for example [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md)."
+      ]
     }
   ]
 }

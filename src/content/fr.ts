@@ -861,7 +861,7 @@ Object.assign(articleBodies, {
     { type: 'heading', level: 2, text: 'Le problème du dimensionnement' },
     {
       type: 'paragraph',
-      text: 'Toute campagne scientifique sur un supercalculateur commence par un **pari**. Combien de nœuds ? Combien de mémoire ? Combien de temps l’exécution va-t-elle durer ? Pour le **DDF Pipeline** — le logiciel d’auto-calibration et d’imagerie du radiotélescope **LOFAR** — l’enjeu est considérable : la dernière publication de données LoTSS (LOFAR Two-metre Sky Survey) a consommé à elle seule **16 millions d’heures de calcul**. Et derrière chacune de ces heures se cache une décision de dimensionnement prise, le plus souvent, à l’aveugle.',
+      text: 'Toute campagne scientifique sur un supercalculateur commence par un **pari**. Combien de nœuds ? Combien de mémoire ? Combien de temps l’exécution va-t-elle durer ? Pour le **DDF Pipeline** — le logiciel d’auto-calibration et d’imagerie du radiotélescope **LOFAR** — l’enjeu est considérable : la dernière publication de données LoTSS (LOFAR Two-metre Sky Survey) a consommé à elle seule **16 millions d’heures de calcul**. Et derrière chacune de ces heures se cache une décision de dimensionnement prise, le plus souvent, à l’aveugle. La documentation du DDF Pipeline est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr).',
     },
     {
       type: 'paragraph',
@@ -990,7 +990,7 @@ Object.assign(articleBodies, {
     },
     {
       type: 'paragraph',
-      text: 'Pour les développeurs qui maintiennent le logiciel, ces réglages sont des compagnons familiers. Pour la communauté qui l’utilise, ils sont un obstacle. La « bonne » configuration n’est jamais **figée** : elle dépend du **volume des données d’entrée**, du **système de calcul** qui effectuera le traitement et, surtout, des **besoins propres à l’utilisateur**. **La documentation seule ne peut pas saisir ce contexte.** Résultat : cette connaissance critique quitte rarement le code source — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — ce qui laisse un logiciel puissant inaccessible à ceux qui en ont le plus besoin.',
+      text: 'Pour les développeurs qui maintiennent le logiciel, ces réglages sont des compagnons familiers. Pour la communauté qui l’utilise, ils sont un obstacle. La « bonne » configuration n’est jamais **figée** : elle dépend du **volume des données d’entrée**, du **système de calcul** qui effectuera le traitement et, surtout, des **besoins propres à l’utilisateur**. **La documentation seule ne peut pas saisir ce contexte.** La documentation de référence du pipeline, publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr), comprend une référence des options. Résultat : cette connaissance critique quitte rarement le code source — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — ce qui laisse un logiciel puissant inaccessible à ceux qui en ont le plus besoin.',
     },
     {
       type: 'paragraph',
@@ -1098,6 +1098,22 @@ Object.assign(articleBodies, {
     {
       type: 'paragraph',
       text: 'La documentation suppose un lecteur prêt à creuser des pages de texte. Ce système suppose une conversation. En exposant l’espace caché des paramètres d’un logiciel scientifique comme une matière qu’une IA peut lire et expliquer, nous transformons un outil muet en un collègue qui connaît la base de code — et laissons les scientifiques regarder le ciel plutôt que les paramètres.',
+    },
+    { type: 'heading', level: 3, text: 'Où trouver la documentation et ses points d’entrée pour agents' },
+    {
+      type: 'paragraph',
+      text: 'La documentation du DDF Pipeline est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr), et le site expose ses pages par MCP sur [le serveur MCP de la documentation](https://ddf.mathiscertenais.com/mcp) — un serveur de documentation, distinct du serveur de la base de connaissances des paramètres décrit dans cet article. Les pages techniques sont en anglais. Voici les points d’entrée :',
+    },
+    {
+      type: 'list',
+      ordered: false,
+      items: [
+        '[Serveur MCP](https://ddf.mathiscertenais.com/mcp) — la documentation exposée par le Model Context Protocol (Streamable HTTP).',
+        '[skill.md](https://ddf.mathiscertenais.com/skill.md) — la compétence d’agent qui décrit comment utiliser la documentation.',
+        '[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — l’index lisible par machine des pages publiées ; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) les concatène.',
+        '[Page d’accueil de la documentation](https://ddf.mathiscertenais.com/ddf-pipeline) — le pilote, DDFacet, killMS, les notes machines et le glossaire.',
+        'Chaque page est aussi disponible en Markdown en ajoutant .md à son URL — par exemple [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md).',
+      ],
     },
   ],
   youngpex: [
@@ -1380,7 +1396,24 @@ Object.assign(articleBodies, {
     { type: 'heading', level: 2, text: 'Vers la production' },
     {
       type: 'paragraph',
-      text: 'Pour rendre le DDF Pipeline prêt pour la production du traitement des données du SKA, des efforts ont été menés sur la documentation, des corrections de robustesse multi-nœuds, des tests unitaires et des tests d’intégration sur les supercalculateurs français.',
+      text: 'Pour rendre le DDF Pipeline prêt pour la production du traitement des données du SKA, des efforts ont été menés sur la documentation, des corrections de robustesse multi-nœuds, des tests unitaires et des tests d’intégration sur les supercalculateurs français. La documentation est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr), à partir de la [page d’accueil de la documentation](https://ddf.mathiscertenais.com/ddf-pipeline) ; un [rapport d’exécution LoTSS L234026](https://ddf.mathiscertenais.com/fr/reports/lotss-big) distinct publie les mesures assainies des exécutions sur Adastra à 6 nœuds.',
+    },
+    { type: 'heading', level: 3, text: 'Où trouver la documentation' },
+    {
+      type: 'paragraph',
+      text: 'Les pages de documentation sont en anglais. Voici les points d’entrée :',
+    },
+    {
+      type: 'list',
+      ordered: false,
+      items: [
+        '[Page d’accueil de la documentation](https://ddf.mathiscertenais.com/ddf-pipeline) — le pilote, DDFacet, killMS, les notes machines et le glossaire.',
+        '[Rapport d’exécution LoTSS L234026](https://ddf.mathiscertenais.com/fr/reports/lotss-big) — mesures assainies d’exécutions distinctes de LoTSS L234026 sur Adastra à 6 nœuds, comparant un et deux rangs MPI par nœud ; le résultat sur 24 nœuds à Jean Zay cité plus haut vient de l’article SC26.',
+        '[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — l’index lisible par machine des pages publiées, pour les humains et les agents d’IA ; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) les concatène.',
+        '[skill.md](https://ddf.mathiscertenais.com/skill.md) — la compétence d’agent qui décrit comment utiliser la documentation.',
+        '[Serveur MCP](https://ddf.mathiscertenais.com/mcp) — la documentation exposée par le Model Context Protocol (Streamable HTTP).',
+        'Chaque page est aussi disponible en Markdown en ajoutant .md à son URL — par exemple [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md).',
+      ],
     },
   ],
 })
@@ -1554,7 +1587,7 @@ const cybersecurityTranslated: ArticleBlock[] = [
   { type: 'heading', level: 2, text: 'Preuve de concept : le DDF Pipeline sur Jean Zay' },
   {
     type: 'paragraph',
-    text: 'Nous avons instancié cette architecture avec le **DDF Pipeline** [33], [34], une application de radioastronomie portée par la communauté, dont l’empreinte mémoire, les exécutions de plusieurs jours et la dépendance à des jeux de données LOFAR externes en font un cas de test exigeant pour les supercalculateurs français soumis au régime ZRR.',
+    text: 'Nous avons instancié cette architecture avec le **DDF Pipeline** [33], [34], une application de radioastronomie portée par la communauté, dont l’empreinte mémoire, les exécutions de plusieurs jours et la dépendance à des jeux de données LOFAR externes en font un cas de test exigeant pour les supercalculateurs français soumis au régime ZRR. La documentation du DDF Pipeline est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr).',
   },
   {
     type: 'paragraph',

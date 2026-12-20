@@ -78,7 +78,7 @@
   },
   "readingTimeMinutes": 5,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:8e45f2871e1fec9f6d72bf02beabc415aeab59d02284e95f57e13d843e347478",
+  "contentHash": "sha256:39d8008e35a58ae3835691ab8a2071ae14ea76fcde791a5028b5d527e72320d8",
   "body": [
     {
       "type": "heading",
@@ -87,7 +87,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Toute campagne scientifique sur un supercalculateur commence par un **pari**. Combien de nœuds ? Combien de mémoire ? Combien de temps l’exécution va-t-elle durer ? Pour le **DDF Pipeline** — le logiciel d’auto-calibration et d’imagerie du radiotélescope **LOFAR** — l’enjeu est considérable : la dernière publication de données LoTSS (LOFAR Two-metre Sky Survey) a consommé à elle seule **16 millions d’heures de calcul**. Et derrière chacune de ces heures se cache une décision de dimensionnement prise, le plus souvent, à l’aveugle."
+      "text": "Toute campagne scientifique sur un supercalculateur commence par un **pari**. Combien de nœuds ? Combien de mémoire ? Combien de temps l’exécution va-t-elle durer ? Pour le **DDF Pipeline** — le logiciel d’auto-calibration et d’imagerie du radiotélescope **LOFAR** — l’enjeu est considérable : la dernière publication de données LoTSS (LOFAR Two-metre Sky Survey) a consommé à elle seule **16 millions d’heures de calcul**. Et derrière chacune de ces heures se cache une décision de dimensionnement prise, le plus souvent, à l’aveugle. La documentation du DDF Pipeline est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr)."
     },
     {
       "type": "paragraph",

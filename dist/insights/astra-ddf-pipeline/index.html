@@ -39,7 +39,7 @@
     <meta name="twitter:image:alt" content="The DDF Pipeline, read as a computer scientist" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Preparing SKA Software on French Supercomputers: The DDF Pipeline | Mathis Certenais</title>
-    <script type="module" crossorigin src="/assets/index-DC0GIvC6.js"></script>
+    <script type="module" crossorigin src="/assets/index-rYThXIdV.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DAQJEySW.css">
     <meta property="og:url" content="https://mathiscertenais.com/insights/astra-ddf-pipeline/" />
     <link rel="canonical" href="https://mathiscertenais.com/insights/astra-ddf-pipeline/" />
@@ -221,7 +221,7 @@
       <figure class="prerendered__figure">
         <img alt="Profiling of CPU usage of the DDF Pipeline MPI run on 24 nodes (960 CPUs) on the Jean Zay cpu partition, completed in 8.7 hours on an 8-hour integration LOFAR dataset, at 31 % average CPU usage." src="/images/mathis/astra-ddf-pipeline/cpu-usage-24-nodes.webp" />
       </figure>
-      <p class="prerendered__label prerendered__label--cover">Research note · November 26, 2026 · 3 min read</p>
+      <p class="prerendered__label prerendered__label--cover">Research note · November 26, 2026 · 4 min read</p>
       <h2>One application, one use case</h2>
       <p><a href="https://eclat-lab.fr/en/" rel="noreferrer" target="_blank">ECLAT</a>, the Extreme Computing Lab for Astronomical Telescopes, is a joint laboratory and a centre of excellence for high-performance computing and artificial intelligence applied to astronomical instrumentation. It brings together sixteen laboratories and teams, including CNRS, Inria, Eviden, the OCA and the Observatoire de Paris.</p>
       <p><a href="https://numpex-astra-e5d484.padcpages.obspm.fr/" rel="noreferrer" target="_blank">ASTRA</a>, the ANR–NumPEx project “Alliance for Scalable Techniques in Radio Astronomy”, sits one layer above the software. Led by Marc-Antoine Miville-Deschênes at LPENS, it prepares the technological foundation of the French SKA Regional Centre. The DDF Pipeline is one scientific application inside one ASTRA use case — the Widefield Radio Continuum Surveys case.</p>
@@ -251,7 +251,17 @@
       <p class="prerendered__caption">Power usage across the 8.7-hour, 24-node run on the Jean Zay cpu partition.</p>
       <p class="prerendered__caption">CPU and memory usage across the 8.7-hour, 24-node run on the Jean Zay cpu partition.</p>
       <h2>Hardening toward production</h2>
-      <p>To make the DDF Pipeline ready for production processing of SKA data, effort has gone into documentation, multi-node robustness fixes, unit tests, and integration testing on the French supercomputers.</p>
+      <p>To make the DDF Pipeline ready for production processing of SKA data, effort has gone into documentation, multi-node robustness fixes, unit tests, and integration testing on the French supercomputers. The documentation is published on <a href="https://ddf.mathiscertenais.com" rel="noreferrer" target="_blank">the DDF Pipeline documentation site</a>, starting from the <a href="https://ddf.mathiscertenais.com/ddf-pipeline" rel="noreferrer" target="_blank">documentation home</a>; a separate <a href="https://ddf.mathiscertenais.com/reports/lotss-big" rel="noreferrer" target="_blank">LoTSS L234026 run report</a> publishes sanitised measurements from 6-node Adastra runs.</p>
+      <h3>Where to find the documentation</h3>
+      <p>These are the entry points:</p>
+      <ul>
+        <li><a href="https://ddf.mathiscertenais.com/ddf-pipeline" rel="noreferrer" target="_blank">Documentation home</a> — the driver, DDFacet, killMS, the machine notes and the glossary.</li>
+        <li><a href="https://ddf.mathiscertenais.com/reports/lotss-big" rel="noreferrer" target="_blank">LoTSS L234026 run report</a> — sanitised measurements from separate LoTSS L234026 runs on Adastra at 6 nodes, comparing one and two MPI ranks per node; the 24-node Jean Zay result above comes from the SC26 paper.</li>
+        <li><a href="https://ddf.mathiscertenais.com/llms.txt" rel="noreferrer" target="_blank">llms.txt</a> — the machine-readable index of the published pages, for humans and AI agents; <a href="https://ddf.mathiscertenais.com/llms-full.txt" rel="noreferrer" target="_blank">llms-full.txt</a> concatenates them.</li>
+        <li><a href="https://ddf.mathiscertenais.com/skill.md" rel="noreferrer" target="_blank">skill.md</a> — the agent skill describing how to use the documentation.</li>
+        <li><a href="https://ddf.mathiscertenais.com/mcp" rel="noreferrer" target="_blank">MCP server</a> — the documentation exposed over the Model Context Protocol (Streamable HTTP).</li>
+        <li>Every page is also available as Markdown by appending .md to its URL — for example <a href="https://ddf.mathiscertenais.com/ddf-pipeline/index.md" rel="noreferrer" target="_blank">ddf-pipeline/index.md</a>.</li>
+      </ul>
       <h2>Source</h2><p><a href="https://numpex-astra-e5d484.padcpages.obspm.fr/">Original publication</a></p>
       <h2>Keep reading</h2>
       <ul>

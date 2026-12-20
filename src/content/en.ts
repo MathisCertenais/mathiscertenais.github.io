@@ -631,7 +631,7 @@ export const articleItems: ArticleItem[] = [
       },
       {
         type: 'paragraph',
-        text: 'We instantiated this architecture with the **DDF Pipeline** [33], [34], a community-driven radio astronomy application whose memory footprint, multi-day runtime, and reliance on external LOFAR datasets make it a demanding test case for French supercomputers under the ZRR regime.',
+        text: 'We instantiated this architecture with the **DDF Pipeline** [33], [34], a community-driven radio astronomy application whose memory footprint, multi-day runtime, and reliance on external LOFAR datasets make it a demanding test case for French supercomputers under the ZRR regime. The DDF Pipeline documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com).',
       },
       {
         type: 'paragraph',
@@ -1063,7 +1063,7 @@ export const articleItems: ArticleItem[] = [
       },
       {
         type: 'paragraph',
-        text: 'Every scientific campaign on a supercomputer begins with a **bet**. How many nodes? How much memory? How long will this run take? For the **DDF Pipeline** — the self-calibration and imaging software behind the **LOFAR** radio telescope — the stakes are enormous: the latest LoTSS (LOFAR Two-metre Sky Survey) data release alone consumed **16 million core-hours**. And behind every one of those hours hides a sizing decision made, more often than not, in the dark.',
+        text: 'Every scientific campaign on a supercomputer begins with a **bet**. How many nodes? How much memory? How long will this run take? For the **DDF Pipeline** — the self-calibration and imaging software behind the **LOFAR** radio telescope — the stakes are enormous: the latest LoTSS (LOFAR Two-metre Sky Survey) data release alone consumed **16 million core-hours**. And behind every one of those hours hides a sizing decision made, more often than not, in the dark. The pipeline’s documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com).',
       },
       {
         type: 'paragraph',
@@ -1798,7 +1798,7 @@ export const articleItems: ArticleItem[] = [
       },
       {
         type: 'paragraph',
-        text: 'For the developers who maintain the software, these settings are familiar companions. For the community who use it, they are a challenge. The “right” configuration is never **fixed**: it depends on the **volume of input data**, the **computing system** that will perform the processing, and, above all, the **user’s specific needs**. **Documentation alone cannot capture this context.** As a result, this critical knowledge rarely leaves the source code — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — leaving powerful software inaccessible to those who need it most.',
+        text: 'For the developers who maintain the software, these settings are familiar companions. For the community who use it, they are a challenge. The “right” configuration is never **fixed**: it depends on the **volume of input data**, the **computing system** that will perform the processing, and, above all, the **user’s specific needs**. **Documentation alone cannot capture this context.** The pipeline’s reference documentation, published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com), includes an options reference. As a result, this critical knowledge rarely leaves the source code — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — leaving powerful software inaccessible to those who need it most.',
       },
       {
         type: 'paragraph',
@@ -1925,6 +1925,26 @@ export const articleItems: ArticleItem[] = [
       {
         type: 'paragraph',
         text: 'Documentation assumes a reader who is willing to dig through pages of text. This system assumes a conversation. By exposing the hidden parameter space of scientific software as something an AI can read and explain, we turn a silent tool into a colleague who knows the codebase — and let scientists spend their time looking at the sky, not at the parameters.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Where the documentation and its agent routes live',
+      },
+      {
+        type: 'paragraph',
+        text: 'The DDF Pipeline documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com), and the site exposes its pages over MCP at [the documentation MCP server](https://ddf.mathiscertenais.com/mcp) — a documentation server, separate from the parameter knowledge-base server described in this article. These are the entry points:',
+      },
+      {
+        type: 'list',
+        ordered: false,
+        items: [
+          '[MCP server](https://ddf.mathiscertenais.com/mcp) — the documentation exposed over the Model Context Protocol (Streamable HTTP).',
+          '[skill.md](https://ddf.mathiscertenais.com/skill.md) — the agent skill describing how to use the documentation.',
+          '[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — the machine-readable index of the published pages; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) concatenates them.',
+          '[Documentation home](https://ddf.mathiscertenais.com/ddf-pipeline) — the driver, DDFacet, killMS, the machine notes and the glossary.',
+          'Every page is also available as Markdown by appending .md to its URL — for example [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md).',
+        ],
       },
     ],
     image: '/images/mathis/mcp-server-software-ontology/cover.webp',
@@ -2164,7 +2184,28 @@ export const articleItems: ArticleItem[] = [
       },
       {
         type: 'paragraph',
-        text: 'To make the DDF Pipeline ready for production processing of SKA data, effort has gone into documentation, multi-node robustness fixes, unit tests, and integration testing on the French supercomputers.',
+        text: 'To make the DDF Pipeline ready for production processing of SKA data, effort has gone into documentation, multi-node robustness fixes, unit tests, and integration testing on the French supercomputers. The documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com), starting from the [documentation home](https://ddf.mathiscertenais.com/ddf-pipeline); a separate [LoTSS L234026 run report](https://ddf.mathiscertenais.com/reports/lotss-big) publishes sanitised measurements from 6-node Adastra runs.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Where to find the documentation',
+      },
+      {
+        type: 'paragraph',
+        text: 'These are the entry points:',
+      },
+      {
+        type: 'list',
+        ordered: false,
+        items: [
+          '[Documentation home](https://ddf.mathiscertenais.com/ddf-pipeline) — the driver, DDFacet, killMS, the machine notes and the glossary.',
+          '[LoTSS L234026 run report](https://ddf.mathiscertenais.com/reports/lotss-big) — sanitised measurements from separate LoTSS L234026 runs on Adastra at 6 nodes, comparing one and two MPI ranks per node; the 24-node Jean Zay result above comes from the SC26 paper.',
+          '[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — the machine-readable index of the published pages, for humans and AI agents; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) concatenates them.',
+          '[skill.md](https://ddf.mathiscertenais.com/skill.md) — the agent skill describing how to use the documentation.',
+          '[MCP server](https://ddf.mathiscertenais.com/mcp) — the documentation exposed over the Model Context Protocol (Streamable HTTP).',
+          'Every page is also available as Markdown by appending .md to its URL — for example [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md).',
+        ],
       },
     ],
     image: '/images/mathis/astra-ddf-pipeline/cpu-usage-24-nodes.webp',

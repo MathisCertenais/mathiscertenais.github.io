@@ -142,7 +142,7 @@
   },
   "readingTimeMinutes": 19,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:9496d9b397984bac7b6a21bddaf415ef8b987da6567cb3ccd339a5e929fca3e1",
+  "contentHash": "sha256:0fbe5abce131e18874ff2c2dd46e5dbb7780796da77fbca05547cd3ffaff7411",
   "body": [
     {
       "type": "paragraph",
@@ -333,7 +333,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Nous avons instancié cette architecture avec le **DDF Pipeline** [33], [34], une application de radioastronomie portée par la communauté, dont l’empreinte mémoire, les exécutions de plusieurs jours et la dépendance à des jeux de données LOFAR externes en font un cas de test exigeant pour les supercalculateurs français soumis au régime ZRR."
+      "text": "Nous avons instancié cette architecture avec le **DDF Pipeline** [33], [34], une application de radioastronomie portée par la communauté, dont l’empreinte mémoire, les exécutions de plusieurs jours et la dépendance à des jeux de données LOFAR externes en font un cas de test exigeant pour les supercalculateurs français soumis au régime ZRR. La documentation du DDF Pipeline est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr)."
     },
     {
       "type": "paragraph",

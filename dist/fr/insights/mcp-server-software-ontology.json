@@ -88,9 +88,9 @@
     "url": "https://mathiscertenais.com/images/mathis/social-card.png",
     "alt": "Mathis Certenais — Faire parler un logiciel scientifique : un serveur MCP"
   },
-  "readingTimeMinutes": 5,
+  "readingTimeMinutes": 6,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:8de37e821c75304f3889fdfeb113bb7ef600f6ec0f94f7599ac3b1228baf4317",
+  "contentHash": "sha256:1c2d1977f434a9a6725a79c31c2ef3601769b963114754433a4099ae8f2a07d1",
   "body": [
     {
       "type": "heading",
@@ -109,7 +109,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Pour les développeurs qui maintiennent le logiciel, ces réglages sont des compagnons familiers. Pour la communauté qui l’utilise, ils sont un obstacle. La « bonne » configuration n’est jamais **figée** : elle dépend du **volume des données d’entrée**, du **système de calcul** qui effectuera le traitement et, surtout, des **besoins propres à l’utilisateur**. **La documentation seule ne peut pas saisir ce contexte.** Résultat : cette connaissance critique quitte rarement le code source — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — ce qui laisse un logiciel puissant inaccessible à ceux qui en ont le plus besoin."
+      "text": "Pour les développeurs qui maintiennent le logiciel, ces réglages sont des compagnons familiers. Pour la communauté qui l’utilise, ils sont un obstacle. La « bonne » configuration n’est jamais **figée** : elle dépend du **volume des données d’entrée**, du **système de calcul** qui effectuera le traitement et, surtout, des **besoins propres à l’utilisateur**. **La documentation seule ne peut pas saisir ce contexte.** La documentation de référence du pipeline, publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr), comprend une référence des options. Résultat : cette connaissance critique quitte rarement le code source — [github.com/mhardcastle/ddf-pipeline](https://github.com/mhardcastle/ddf-pipeline) — ce qui laisse un logiciel puissant inaccessible à ceux qui en ont le plus besoin."
     },
     {
       "type": "paragraph",
@@ -236,6 +236,26 @@
     {
       "type": "paragraph",
       "text": "La documentation suppose un lecteur prêt à creuser des pages de texte. Ce système suppose une conversation. En exposant l’espace caché des paramètres d’un logiciel scientifique comme une matière qu’une IA peut lire et expliquer, nous transformons un outil muet en un collègue qui connaît la base de code — et laissons les scientifiques regarder le ciel plutôt que les paramètres."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Où trouver la documentation et ses points d’entrée pour agents"
+    },
+    {
+      "type": "paragraph",
+      "text": "La documentation du DDF Pipeline est publiée sur [le site de documentation du DDF Pipeline](https://ddf.mathiscertenais.com/fr), et le site expose ses pages par MCP sur [le serveur MCP de la documentation](https://ddf.mathiscertenais.com/mcp) — un serveur de documentation, distinct du serveur de la base de connaissances des paramètres décrit dans cet article. Les pages techniques sont en anglais. Voici les points d’entrée :"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "[Serveur MCP](https://ddf.mathiscertenais.com/mcp) — la documentation exposée par le Model Context Protocol (Streamable HTTP).",
+        "[skill.md](https://ddf.mathiscertenais.com/skill.md) — la compétence d’agent qui décrit comment utiliser la documentation.",
+        "[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — l’index lisible par machine des pages publiées ; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) les concatène.",
+        "[Page d’accueil de la documentation](https://ddf.mathiscertenais.com/ddf-pipeline) — le pilote, DDFacet, killMS, les notes machines et le glossaire.",
+        "Chaque page est aussi disponible en Markdown en ajoutant .md à son URL — par exemple [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md)."
+      ]
     }
   ]
 }

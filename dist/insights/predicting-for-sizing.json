@@ -78,7 +78,7 @@
   },
   "readingTimeMinutes": 5,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:7e53a35e39432714e29a28e6c7b6fbe4c38c53b3e26362526740b7611807b90c",
+  "contentHash": "sha256:fa5237b5b930d0712e0cdf8146da9fb644bdaf0fe84069d7557323ee24e3cb91",
   "body": [
     {
       "type": "heading",
@@ -87,7 +87,7 @@
     },
     {
       "type": "paragraph",
-      "text": "Every scientific campaign on a supercomputer begins with a **bet**. How many nodes? How much memory? How long will this run take? For the **DDF Pipeline** — the self-calibration and imaging software behind the **LOFAR** radio telescope — the stakes are enormous: the latest LoTSS (LOFAR Two-metre Sky Survey) data release alone consumed **16 million core-hours**. And behind every one of those hours hides a sizing decision made, more often than not, in the dark."
+      "text": "Every scientific campaign on a supercomputer begins with a **bet**. How many nodes? How much memory? How long will this run take? For the **DDF Pipeline** — the self-calibration and imaging software behind the **LOFAR** radio telescope — the stakes are enormous: the latest LoTSS (LOFAR Two-metre Sky Survey) data release alone consumed **16 million core-hours**. And behind every one of those hours hides a sizing decision made, more often than not, in the dark. The pipeline’s documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com)."
     },
     {
       "type": "paragraph",

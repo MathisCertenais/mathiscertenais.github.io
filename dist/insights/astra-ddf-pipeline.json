@@ -124,9 +124,9 @@
     "url": "https://mathiscertenais.com/images/mathis/social-card.png",
     "alt": "The DDF Pipeline, read as a computer scientist"
   },
-  "readingTimeMinutes": 3,
+  "readingTimeMinutes": 4,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:298386f5f400a0137d1508fc88d7732882232365d809ba8a79b2c945094aba94",
+  "contentHash": "sha256:e127bafd2b0495484d313fe67177d82a765dbf90e24464b16973cc79a0482050",
   "body": [
     {
       "type": "heading",
@@ -229,7 +229,28 @@
     },
     {
       "type": "paragraph",
-      "text": "To make the DDF Pipeline ready for production processing of SKA data, effort has gone into documentation, multi-node robustness fixes, unit tests, and integration testing on the French supercomputers."
+      "text": "To make the DDF Pipeline ready for production processing of SKA data, effort has gone into documentation, multi-node robustness fixes, unit tests, and integration testing on the French supercomputers. The documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com), starting from the [documentation home](https://ddf.mathiscertenais.com/ddf-pipeline); a separate [LoTSS L234026 run report](https://ddf.mathiscertenais.com/reports/lotss-big) publishes sanitised measurements from 6-node Adastra runs."
+    },
+    {
+      "type": "heading",
+      "level": 3,
+      "text": "Where to find the documentation"
+    },
+    {
+      "type": "paragraph",
+      "text": "These are the entry points:"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "[Documentation home](https://ddf.mathiscertenais.com/ddf-pipeline) — the driver, DDFacet, killMS, the machine notes and the glossary.",
+        "[LoTSS L234026 run report](https://ddf.mathiscertenais.com/reports/lotss-big) — sanitised measurements from separate LoTSS L234026 runs on Adastra at 6 nodes, comparing one and two MPI ranks per node; the 24-node Jean Zay result above comes from the SC26 paper.",
+        "[llms.txt](https://ddf.mathiscertenais.com/llms.txt) — the machine-readable index of the published pages, for humans and AI agents; [llms-full.txt](https://ddf.mathiscertenais.com/llms-full.txt) concatenates them.",
+        "[skill.md](https://ddf.mathiscertenais.com/skill.md) — the agent skill describing how to use the documentation.",
+        "[MCP server](https://ddf.mathiscertenais.com/mcp) — the documentation exposed over the Model Context Protocol (Streamable HTTP).",
+        "Every page is also available as Markdown by appending .md to its URL — for example [ddf-pipeline/index.md](https://ddf.mathiscertenais.com/ddf-pipeline/index.md)."
+      ]
     }
   ]
 }

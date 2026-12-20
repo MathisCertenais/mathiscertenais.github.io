@@ -142,7 +142,7 @@
   },
   "readingTimeMinutes": 17,
   "bodyFormat": "article-blocks@1",
-  "contentHash": "sha256:e85e3aaf3601915b27e2367782fb9c65c333cc8af7a1897a672d30cd33140d92",
+  "contentHash": "sha256:7a54a3a680cfa0aaf4c0ca629aa30b49713462fb2ba3a435600aeb65dc816b45",
   "body": [
     {
       "type": "paragraph",
@@ -333,7 +333,7 @@
     },
     {
       "type": "paragraph",
-      "text": "We instantiated this architecture with the **DDF Pipeline** [33], [34], a community-driven radio astronomy application whose memory footprint, multi-day runtime, and reliance on external LOFAR datasets make it a demanding test case for French supercomputers under the ZRR regime."
+      "text": "We instantiated this architecture with the **DDF Pipeline** [33], [34], a community-driven radio astronomy application whose memory footprint, multi-day runtime, and reliance on external LOFAR datasets make it a demanding test case for French supercomputers under the ZRR regime. The DDF Pipeline documentation is published on [the DDF Pipeline documentation site](https://ddf.mathiscertenais.com)."
     },
     {
       "type": "paragraph",

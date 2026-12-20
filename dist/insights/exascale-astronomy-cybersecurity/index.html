@@ -39,7 +39,7 @@
     <meta name="twitter:image:alt" content="Exascale astronomy and French HPC" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Exascale Astronomy vs. Cybersecurity: Unlocking French Supercomputers for the Radio Astronomy Community | Mathis Certenais</title>
-    <script type="module" crossorigin src="/assets/index-DC0GIvC6.js"></script>
+    <script type="module" crossorigin src="/assets/index-rYThXIdV.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-DAQJEySW.css">
     <meta property="og:url" content="https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/" />
     <link rel="canonical" href="https://mathiscertenais.com/insights/exascale-astronomy-cybersecurity/" />
@@ -304,7 +304,7 @@
       </ol>
       <p>The four lifespans are <strong>nested</strong>: the SLURM job runs inside the runner task, which runs inside the global job, which the user monitors.</p>
       <h2>Proof of Concept: The DDF Pipeline on Jean Zay</h2>
-      <p>We instantiated this architecture with the <strong>DDF Pipeline</strong> <a href="#ref-33">[33]</a>, <a href="#ref-34">[34]</a>, a community-driven radio astronomy application whose memory footprint, multi-day runtime, and reliance on external LOFAR datasets make it a demanding test case for French supercomputers under the ZRR regime.</p>
+      <p>We instantiated this architecture with the <strong>DDF Pipeline</strong> <a href="#ref-33">[33]</a>, <a href="#ref-34">[34]</a>, a community-driven radio astronomy application whose memory footprint, multi-day runtime, and reliance on external LOFAR datasets make it a demanding test case for French supercomputers under the ZRR regime. The DDF Pipeline documentation is published on <a href="https://ddf.mathiscertenais.com" rel="noreferrer" target="_blank">the DDF Pipeline documentation site</a>.</p>
       <p>The DDF Pipeline is a composite application integrating <strong>DDFacet</strong> <a href="#ref-35">[35]</a>, a direction-dependent facets imaging package, and <strong>killMS</strong> <a href="#ref-36">[36]</a>, a calibration package for radio interferometry. It processes Measurement Sets (MS), a standardized format for interferometer visibilities, and produces sky images in FITS format. Originally a CPU-based, shared-memory application, it requires roughly <strong>400 GB of RAM</strong> to process LOFAR datasets: a representative run over 24 MS input files — 38.72 GB compressed — generated <strong>594 GB of output</strong> after <strong>68.8 hours</strong> on a single node <a href="#ref-37">[37]</a>.</p>
       <p>Memory per node shapes what can run where: <strong>Adastra</strong> <a href="#ref-38">[38]</a> offers 768 GB per node and is well suited to the pipeline, <strong>Jean Zay</strong> <a href="#ref-39">[39]</a> has 192 GB per node and requires limiting the size of the generated sky image (GPU partitions with at least 512 GB can also be used), and <strong>Joliot-Curie</strong> <a href="#ref-40">[40]</a> has 228 GB per node — with only 7 fat nodes large enough. A configuration that fits one machine may be hopeless on another.</p>
       <p>To prepare for SKA data volumes, we co-developed a <strong>parallel version</strong> of the DDF Pipeline with partners from the <strong>ECLAT joint laboratory</strong> <a href="#ref-41">[41]</a>, integrating the multi-core, multi-node parallelization of DDFacet <a href="#ref-42">[42]</a> with a parallel implementation of killMS. This is the version used for the results below.</p>
