@@ -479,6 +479,13 @@ function renderResume() {
       ${p(resumePage.profile.text)}
       ${h2(resumePage.cv.label)}
       ${list(resumePage.cv.items.map((item) => link(item.href, item.label, true)))}
+      ${h2(resumePage.reports.label)}
+      ${list(
+        resumePage.reports.items.map(
+          (item) =>
+            `${label(item.date)}${h3(item.title)}${p(item.detail)}<p>${link(item.href, item.linkLabel, true)}</p>`,
+        ),
+      )}
       ${h2(resumePage.experienceLabel)}
       ${list(
         profileTimeline.map(

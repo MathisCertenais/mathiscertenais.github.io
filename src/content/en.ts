@@ -2311,6 +2311,27 @@ export const resumePage = {
       { label: 'CV — PhD researcher, academic (PDF)', href: '/files/cv/cv-academic.pdf' },
     ],
   },
+  reports: {
+    label: 'Internship reports',
+    items: [
+      {
+        date: '2021 · IRISA',
+        title: 'Rapport de synthèse projet Covoitu’Rennes — Année universitaire 2020-2021',
+        detail:
+          'Report from the first six-month internship at IRISA: carpooling route generation, integration of Rennes metro lines and crew formation on Rennes data (in French).',
+        href: '/files/reports/mathis_certenais_report_2021.pdf',
+        linkLabel: 'Download the report (PDF, 14 pages, in French, not accessible)',
+      },
+      {
+        date: '2024 · Astek',
+        title: 'Concevoir un modèle de création d’équipage dans le cadre de covoiturage — Groupe ASTEK',
+        detail:
+          'Internship report at Astek: a machine-learning model for forming carpooling crews (graph neural networks, autoencoders; in French).',
+        href: '/files/reports/stage-astek.pdf',
+        linkLabel: 'Download the report (accessible PDF, 8 pages, in French)',
+      },
+    ],
+  },
   experienceLabel: 'Experience & education',
   certifications: [
     { date: 'October 2025 · EOSC Association', title: 'Bulk Data Transfer Service · Certificate of Completion' },
@@ -2369,6 +2390,7 @@ export const accessibilityPage = {
       'Audio-described versions of the SC26 talk (English and French), the ECLAT webinar (French) and the silent MCP demo (English and French); audio description is not necessary for the SC26 pitch, the ECLAT interview and the hackathon, where the speech carries the content (WCAG 1.2.5 AA; RGAA 4.5, 4.6).',
       'A warning before opening a new tab (RGAA 13.2).',
       'Tagged PDF CVs offered for download, with their language declared and PDF/UA-2 validation passed (veraPDF 1.30; WCAG 1.3.1, 3.1.1; RGAA 13.3, 13.4).',
+      'The ASTEK internship report is offered as an accessible PDF, re-exported from its source in PDF/UA mode and passing PDF/UA-1 validation (veraPDF 1.30; RGAA 13.3).',
     ],
   },
   limitations: {
@@ -2380,15 +2402,16 @@ export const accessibilityPage = {
       'The webinar transcript is automatic; proper nouns and technical terms have been reviewed, but a human validation is still recommended.',
       'The SC26 captions and transcripts are edited or translated by hand from automatic transcripts; unintelligible passages are marked [inaudible].',
       'Screen-reader reading was checked through the Chromium accessibility tree and the tagged structure order, not with a real screen reader: the industrial CV structure repeats its title line and neither CV tags its section titles as headings.',
+      'The 2021 IRISA internship report (PDF, 14 pages, in French) has no accessible version: the untagged file is offered as is, so criterion 13.3 is not met.',
     ],
   },
   audit: {
     label: 'Audit',
     heading: 'Method and scope.',
     paragraphs: [
-      'October 2026, re-audited 19 December 2026 and updated 21 December 2026 (tagged CV downloads) — automated audit with axe-core (WCAG 2.2 A/AA) across the 40 canonical routes, light and dark themes, desktop and mobile, and the video and transcript states: no violations. HTML validated with Nu: no errors.',
+      'October 2026, re-audited 19 December 2026 and updated 21 December 2026 (tagged CV downloads, internship reports) — automated audit with axe-core (WCAG 2.2 A/AA) across the 40 canonical routes, light and dark themes, desktop and mobile, and the video and transcript states: no violations. HTML validated with Nu: no errors.',
       'Manual checks covered contrast (including focus indicators on dark surfaces), heading structure, navigation, forms (required fields, inline errors, focus), images, language, reflow and text spacing at 320 px, 200 % text, target sizes, the new-tab warning and keyboard paths. This is a partial audit, not a full RGAA certification.',
-      'On the 80 applicable RGAA 4.1.2 criteria, 80 are compliant: a 100 % compliance rate. 26 criteria do not apply.',
+      'On the 80 applicable RGAA 4.1.2 criteria, 79 are compliant: a 98.75 % compliance rate. 1 does not comply; 26 criteria do not apply.',
     ],
   },
   contact: {

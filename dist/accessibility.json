@@ -10,7 +10,7 @@
   },
   "title": "Accessibility | Mathis Certenais",
   "description": "Accessibility statement for Mathis Certenais's portfolio: measures taken, audit method, known limitations, and how to report a problem.",
-  "aiSummary": "The statement presents a site aiming to meet WCAG 2.2 AA and RGAA 4.1, re-audited 19 December 2026: axe-core over 40 canonical routes found no violations, and manual checks covered contrast, keyboard, forms, reflow, target sizes, captions and audio-described versions for the SC26 talk, webinar and MCP demo. It reports 80 compliant criteria out of 80 applicable — 100 % — and calls the result a partial audit, not a certification; two tagged PDF CVs are offered for download (criteria 13.3–13.4), validated against PDF/UA-2, and the structure reading still flags a repeated title in the industrial CV.",
+  "aiSummary": "The statement presents a site aiming to meet WCAG 2.2 AA and RGAA 4.1, re-audited 19 December 2026 and updated 21 December 2026: axe-core over 40 canonical routes found no violations, and manual checks covered contrast, keyboard, forms, reflow, target sizes and captions. It reports 79 compliant criteria out of 80 applicable (98.75 %), one non-conforming (RGAA 13.3: the untagged 2021 internship report has no accessible version), and calls the result a partial audit, not a certification. Two tagged PDF CVs pass PDF/UA-2 and the re-exported ASTEK report passes PDF/UA-1 (veraPDF 1.30); structure-order reading still flags a repeated title in the industrial CV.",
   "authors": [
     {
       "name": "Mathis Certenais",

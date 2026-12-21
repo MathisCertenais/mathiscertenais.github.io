@@ -143,6 +143,23 @@ export function ResumePage() {
             </ul>
           </section>
 
+          {resumePage.reports?.items?.length ? (
+            <section>
+              <p className="section-label">{resumePage.reports.label}</p>
+              {resumePage.reports.items.map((item) => (
+                <article className="resume-entry" key={item.href}>
+                  <p>{item.date}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                  <a href={item.href} rel="noreferrer" target="_blank">
+                    {item.linkLabel} <ArrowIcon external />
+                    <NewTabHint label={strings.a11y.newTab} />
+                  </a>
+                </article>
+              ))}
+            </section>
+          ) : null}
+
           <section>
             <p className="section-label">{resumePage.experienceLabel}</p>
             {profileTimeline.map((entry) => (
