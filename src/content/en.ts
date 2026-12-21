@@ -2368,7 +2368,7 @@ export const accessibilityPage = {
       'Captions and transcripts for the interview, the hackathon, the webinar and the two SC26 videos, with English and French captions for the interview and the two SC26 videos; a text alternative for the silent MCP demo; and native captions on the PeerTube player (WCAG 1.2.2).',
       'Audio-described versions of the SC26 talk (English and French), the ECLAT webinar (French) and the silent MCP demo (English and French); audio description is not necessary for the SC26 pitch, the ECLAT interview and the hackathon, where the speech carries the content (WCAG 1.2.5 AA; RGAA 4.5, 4.6).',
       'A warning before opening a new tab (RGAA 13.2).',
-      'Tagged PDF CVs offered for download, with their language declared (WCAG 1.3.1, 3.1.1; RGAA 13.3, 13.4).',
+      'Tagged PDF CVs offered for download, with their language declared and PDF/UA-2 validation passed (veraPDF 1.30; WCAG 1.3.1, 3.1.1; RGAA 13.3, 13.4).',
     ],
   },
   limitations: {
@@ -2379,7 +2379,7 @@ export const accessibilityPage = {
       'Third-party content (LinkedIn, PeerTube) has its own accessibility, which this site does not control.',
       'The webinar transcript is automatic; proper nouns and technical terms have been reviewed, but a human validation is still recommended.',
       'The SC26 captions and transcripts are edited or translated by hand from automatic transcripts; unintelligible passages are marked [inaudible].',
-      'PDF/UA validation with a dedicated tool and screen-reader reading of the two CV PDFs remain to be done.',
+      'Screen-reader reading was checked through the Chromium accessibility tree and the tagged structure order, not with a real screen reader: the industrial CV structure repeats its title line and neither CV tags its section titles as headings.',
     ],
   },
   audit: {

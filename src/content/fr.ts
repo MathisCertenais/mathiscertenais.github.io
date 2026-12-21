@@ -1844,7 +1844,7 @@ export const accessibilityPage = {
       'Sous-titres et transcriptions pour l’entretien, le hackathon, le webinaire et les deux vidéos SC26, avec des sous-titres en anglais et en français pour l’entretien et les deux vidéos SC26 ; alternative textuelle pour la démo MCP muette ; et sous-titres natifs du lecteur PeerTube (WCAG 1.2.2).',
       'Versions audiodécrites de la conférence SC26 (anglais et français), du webinaire ECLAT (français) et de la démo MCP muette (anglais et français) ; l’audiodescription n’est pas nécessaire pour le pitch SC26, l’entretien ECLAT et le hackathon, dont la parole porte le contenu (WCAG 1.2.5 AA ; RGAA 4.5, 4.6).',
       'Avertissement avant l’ouverture d’un nouvel onglet (RGAA 13.2).',
-      'CV en PDF tagués proposés au téléchargement, avec leur langue déclarée (WCAG 1.3.1, 3.1.1 ; RGAA 13.3, 13.4).',
+      'CV en PDF tagués proposés au téléchargement, avec leur langue déclarée et validation PDF/UA-2 réussie (veraPDF 1.30 ; WCAG 1.3.1, 3.1.1 ; RGAA 13.3, 13.4).',
     ],
   },
   limitations: {
@@ -1855,7 +1855,7 @@ export const accessibilityPage = {
       'Les contenus tiers (LinkedIn, PeerTube) ont leur propre accessibilité, que ce site ne maîtrise pas.',
       'La transcription du webinaire est automatique ; les noms propres et termes techniques ont été relus, mais une validation humaine reste recommandée.',
       'Les sous-titres et transcriptions SC26 sont relus ou traduits à la main à partir de transcriptions automatiques ; les passages inaudibles sont signalés par [inaudible].',
-      'La validation PDF/UA avec un outil dédié et la lecture des deux CV PDF avec un lecteur d’écran restent à faire.',
+      'La lecture par lecteur d’écran a été vérifiée via l’arbre d’accessibilité de Chromium et l’ordre de la structure taguée, pas avec un vrai lecteur d’écran : la structure du CV industriel répète sa ligne de titre et aucun des deux CV ne balise ses titres de section comme des titres.',
     ],
   },
   audit: {
