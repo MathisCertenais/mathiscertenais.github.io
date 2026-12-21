@@ -3466,9 +3466,11 @@ figure {
 }
 
 @media print {
-  html,
-  body,
-  body * {
+  /* Scoped to the route that carries the card (/contact): without `:has`, these
+     rules emptied every other page's print output, including the resume. */
+  html:has(.contact-card),
+  html:has(.contact-card) body,
+  html:has(.contact-card) body * {
     /* Everything that survives printing belongs to the card's page. Without a
        single page name, the export emits an extra empty default-sized page. */
     page: card;
@@ -3479,10 +3481,10 @@ figure {
     background: #ffffff;
   }
 
-  body > :not(#root),
-  #root > div > :not(main),
-  main > :not(.contact-layout),
-  .contact-layout > :not(.contact-card) {
+  html:has(.contact-card) body > :not(#root),
+  html:has(.contact-card) #root > div > :not(main),
+  html:has(.contact-card) main > :not(.contact-layout),
+  html:has(.contact-card) .contact-layout > :not(.contact-card) {
     display: none !important;
   }
 
