@@ -130,6 +130,20 @@ export function ResumePage() {
           </section>
 
           <section>
+            <p className="section-label">{resumePage.cv.label}</p>
+            <ul className="resume-links">
+              {resumePage.cv.items.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} rel="noreferrer" target="_blank">
+                    {item.label} <ArrowIcon external />
+                    <NewTabHint label={strings.a11y.newTab} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
             <p className="section-label">{resumePage.experienceLabel}</p>
             {profileTimeline.map((entry) => (
               <article className="resume-entry" key={entry.title}>

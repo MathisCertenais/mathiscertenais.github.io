@@ -477,6 +477,8 @@ function renderResume() {
       ${list(expertise.map((item) => escapeHtml(item)))}
       ${h2(resumePage.profile.heading)}
       ${p(resumePage.profile.text)}
+      ${h2(resumePage.cv.label)}
+      ${list(resumePage.cv.items.map((item) => link(item.href, item.label, true)))}
       ${h2(resumePage.experienceLabel)}
       ${list(
         profileTimeline.map(

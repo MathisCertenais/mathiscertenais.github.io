@@ -10,14 +10,14 @@
   },
   "title": "Accessibility | Mathis Certenais",
   "description": "Accessibility statement for Mathis Certenais's portfolio: measures taken, audit method, known limitations, and how to report a problem.",
-  "aiSummary": "The statement sets out a site aiming to meet WCAG 2.2 AA and RGAA 4.1, re-audited 19 December 2026 after October 2026: axe-core over 40 canonical routes found no violations, and manual checks covered contrast, headings, keyboard, forms, reflow, text spacing, target sizes and captions. It lists audio-described versions in English and French for the SC26 talk and silent MCP demo, and in French for the ECLAT webinar, with audio description unnecessary for the pitch, interview and hackathon where speech carries the content. On the 79 applicable RGAA 4.1.2 criteria it reports 79 compliant — 100 % — and calls the result a partial audit, not a certification.",
+  "aiSummary": "The statement presents a site aiming to meet WCAG 2.2 AA and RGAA 4.1, re-audited 19 December 2026: axe-core over 40 canonical routes found no violations, and manual checks covered contrast, keyboard, forms, reflow, target sizes, captions and audio-described versions for the SC26 talk, webinar and MCP demo. It reports 80 compliant criteria out of 80 applicable — 100 % — and calls the result a partial audit, not a certification; two tagged PDF CVs are offered for download (criteria 13.3–13.4), with PDF/UA validation and screen-reader reading still to do.",
   "authors": [
     {
       "name": "Mathis Certenais",
       "url": "https://mathiscertenais.com/"
     }
   ],
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-21",
   "keywords": [
     "accessibility",
     "RGAA 4.1",

@@ -2828,6 +2828,23 @@ figure {
   font-weight: 500;
 }
 
+.resume-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resume-links a {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 24px;
+  align-items: center;
+  gap: 6px;
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 500;
+}
+
 /* Resources and archive ------------------------------------------------ */
 
 .resource-grid {
@@ -4773,6 +4790,7 @@ figure {
 
   .resume-entry p,
   .resume-entry a,
+  .resume-links a,
   .resume-layout > aside a,
   .resume-layout > aside p,
   .resume-layout > aside li {

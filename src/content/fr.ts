@@ -1774,6 +1774,13 @@ export const resumePage = {
     label: 'Profil',
     text: 'Chercheur doctoral à l’IRISA et à l’Université de Rennes, travaillant sur la logistique des données et les systèmes de systèmes collaboratifs dans le contexte de NumPEx et d’ECLAT.',
   },
+  cv: {
+    label: 'CV',
+    items: [
+      { label: 'CV — ingénieur HPC et IA (PDF, en anglais)', href: '/files/cv/cv-industrial.pdf' },
+      { label: 'CV — chercheur doctoral, académique (PDF, en anglais)', href: '/files/cv/cv-academic.pdf' },
+    ],
+  },
   experienceLabel: 'Expérience et formation',
   certifications: [
     {
@@ -1837,6 +1844,7 @@ export const accessibilityPage = {
       'Sous-titres et transcriptions pour l’entretien, le hackathon, le webinaire et les deux vidéos SC26, avec des sous-titres en anglais et en français pour l’entretien et les deux vidéos SC26 ; alternative textuelle pour la démo MCP muette ; et sous-titres natifs du lecteur PeerTube (WCAG 1.2.2).',
       'Versions audiodécrites de la conférence SC26 (anglais et français), du webinaire ECLAT (français) et de la démo MCP muette (anglais et français) ; l’audiodescription n’est pas nécessaire pour le pitch SC26, l’entretien ECLAT et le hackathon, dont la parole porte le contenu (WCAG 1.2.5 AA ; RGAA 4.5, 4.6).',
       'Avertissement avant l’ouverture d’un nouvel onglet (RGAA 13.2).',
+      'CV en PDF tagués proposés au téléchargement, avec leur langue déclarée (WCAG 1.3.1, 3.1.1 ; RGAA 13.3, 13.4).',
     ],
   },
   limitations: {
@@ -1847,15 +1855,16 @@ export const accessibilityPage = {
       'Les contenus tiers (LinkedIn, PeerTube) ont leur propre accessibilité, que ce site ne maîtrise pas.',
       'La transcription du webinaire est automatique ; les noms propres et termes techniques ont été relus, mais une validation humaine reste recommandée.',
       'Les sous-titres et transcriptions SC26 sont relus ou traduits à la main à partir de transcriptions automatiques ; les passages inaudibles sont signalés par [inaudible].',
+      'La validation PDF/UA avec un outil dédié et la lecture des deux CV PDF avec un lecteur d’écran restent à faire.',
     ],
   },
   audit: {
     label: 'Audit',
     heading: 'Méthode et périmètre.',
     paragraphs: [
-      'Octobre 2026, réaudité le 19 décembre 2026 — audit automatique avec axe-core (WCAG 2.2 A/AA) sur les 40 routes canoniques, thèmes clair et sombre, desktop et mobile, et les états vidéo et transcription : aucune violation. HTML validé avec Nu : aucune erreur.',
+      'Octobre 2026, réaudité le 19 décembre 2026 et mis à jour le 21 décembre 2026 (CV PDF tagués) — audit automatique avec axe-core (WCAG 2.2 A/AA) sur les 40 routes canoniques, thèmes clair et sombre, desktop et mobile, et les états vidéo et transcription : aucune violation. HTML validé avec Nu : aucune erreur.',
       'Les vérifications manuelles ont porté sur le contraste (y compris les indicateurs de focus sur fonds sombres), la structure des titres, la navigation, les formulaires (champs obligatoires, erreurs en ligne, focus), les images, la langue, le reflow et l’espacement du texte à 320 px, le texte à 200 %, la taille des cibles, l’avertissement de nouvel onglet et les parcours au clavier. Il s’agit d’un audit partiel, pas d’une certification RGAA complète.',
-      'Sur les 79 critères applicables du RGAA 4.1.2, 79 sont conformes : taux de conformité de 100 %. 27 critères ne s’appliquent pas.',
+      'Sur les 80 critères applicables du RGAA 4.1.2, 80 sont conformes : taux de conformité de 100 %. 26 critères ne s’appliquent pas.',
     ],
   },
   contact: {

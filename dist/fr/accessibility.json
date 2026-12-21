@@ -10,14 +10,14 @@
   },
   "title": "Accessibilité | Mathis Certenais",
   "description": "Déclaration d'accessibilité du portfolio de Mathis Certenais : mesures prises, méthode d'audit, limites connues et contact.",
-  "aiSummary": "La déclaration présente un site visant WCAG 2.2 AA et RGAA 4.1, réaudité le 19 décembre 2026 après octobre 2026 : axe-core sur 40 routes canoniques n’a relevé aucune violation, et des contrôles manuels ont porté sur contraste, titres, clavier, formulaires, reflow, espacement, cibles et sous-titres. Elle recense les versions audiodécrites en anglais et français de la conférence SC26 et de la démo MCP muette, et en français du webinaire ECLAT, l’audiodescription étant inutile pour le pitch, l’entretien et le hackathon dont la parole porte le contenu. Sur les 79 critères applicables du RGAA 4.1.2, elle en déclare 79 conformes — 100 % — et parle d’audit partiel, non de certification.",
+  "aiSummary": "La déclaration présente un site visant WCAG 2.2 AA et RGAA 4.1, réaudité le 19 décembre 2026 : axe-core sur 40 routes canoniques n’a relevé aucune violation, et des contrôles manuels ont porté sur contraste, clavier, formulaires, reflow, cibles, sous-titres et versions audiodécrites de la conférence SC26, du webinaire ECLAT et de la démo MCP muette. Elle déclare 80 critères conformes sur 80 applicables — 100 % — et parle d’audit partiel, non de certification ; deux CV en PDF tagués sont proposés au téléchargement (critères 13.3 et 13.4), la validation PDF/UA et la lecture avec un lecteur d’écran restant à faire.",
   "authors": [
     {
       "name": "Mathis Certenais",
       "url": "https://mathiscertenais.com/"
     }
   ],
-  "dateModified": "2026-12-19",
+  "dateModified": "2026-12-21",
   "keywords": [
     "accessibilité",
     "RGAA 4.1",
