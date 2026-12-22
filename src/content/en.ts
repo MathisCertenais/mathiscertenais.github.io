@@ -2323,6 +2323,14 @@ export const resumePage = {
         linkLabel: 'Download the report (PDF, 14 pages, in French, not accessible)',
       },
       {
+        date: '2022 · IRISA (LogicA)',
+        title: 'Summer internship report: Implementation of an Android collection application and GPS track analysis',
+        detail:
+          'Summer internship report in the IRISA LogicA team: an Android data-collection application and GPS track analysis for the BMDec carpooling project (in English).',
+        href: '/files/reports/mathis_certenais_report_2022.pdf',
+        linkLabel: 'Download the report (PDF, 30 pages, in English, not accessible)',
+      },
+      {
         date: '2024 · Astek',
         title: 'Concevoir un modèle de création d’équipage dans le cadre de covoiturage — Groupe ASTEK',
         detail:
@@ -2402,14 +2410,14 @@ export const accessibilityPage = {
       'The webinar transcript is automatic; proper nouns and technical terms have been reviewed, but a human validation is still recommended.',
       'The SC26 captions and transcripts are edited or translated by hand from automatic transcripts; unintelligible passages are marked [inaudible].',
       'Screen-reader reading was checked through the Chromium accessibility tree and the tagged structure order, not with a real screen reader: the industrial CV structure repeats its title line and neither CV tags its section titles as headings.',
-      'The 2021 IRISA internship report (PDF, 14 pages, in French) has no accessible version: the untagged file is offered as is, so criterion 13.3 is not met.',
+      'The 2021 and 2022 IRISA internship reports (PDF, 14 and 30 pages, in French and English) have no accessible version: the untagged files are offered as is, so criterion 13.3 is not met.',
     ],
   },
   audit: {
     label: 'Audit',
     heading: 'Method and scope.',
     paragraphs: [
-      'October 2026, re-audited 19 December 2026 and updated 21 December 2026 (tagged CV downloads, internship reports) — automated audit with axe-core (WCAG 2.2 A/AA) across the 40 canonical routes, light and dark themes, desktop and mobile, and the video and transcript states: no violations. HTML validated with Nu: no errors.',
+      'October 2026, re-audited 19 December 2026 and updated 21 and 22 December 2026 (tagged CV downloads, internship reports) — automated audit with axe-core (WCAG 2.2 A/AA) across the 40 canonical routes, light and dark themes, desktop and mobile, and the video and transcript states: no violations. HTML validated with Nu: no errors.',
       'Manual checks covered contrast (including focus indicators on dark surfaces), heading structure, navigation, forms (required fields, inline errors, focus), images, language, reflow and text spacing at 320 px, 200 % text, target sizes, the new-tab warning and keyboard paths. This is a partial audit, not a full RGAA certification.',
       'On the 80 applicable RGAA 4.1.2 criteria, 79 are compliant: a 98.75 % compliance rate. 1 does not comply; 26 criteria do not apply.',
     ],

@@ -1793,6 +1793,14 @@ export const resumePage = {
         linkLabel: 'Télécharger le rapport (PDF, 14 pages, en français, non accessible)',
       },
       {
+        date: '2022 · IRISA (LogicA)',
+        title: 'Summer internship report: Implementation of an Android collection application and GPS track analysis',
+        detail:
+          'Rapport de stage d’été dans l’équipe LogicA de l’IRISA : une application Android de collecte de données et l’analyse des traces GPS pour le projet BMDec de covoiturage (en anglais).',
+        href: '/files/reports/mathis_certenais_report_2022.pdf',
+        linkLabel: 'Télécharger le rapport (PDF, 30 pages, en anglais, non accessible)',
+      },
+      {
         date: '2024 · Astek',
         title: 'Concevoir un modèle de création d’équipage dans le cadre de covoiturage — Groupe ASTEK',
         detail:
@@ -1878,14 +1886,14 @@ export const accessibilityPage = {
       'La transcription du webinaire est automatique ; les noms propres et termes techniques ont été relus, mais une validation humaine reste recommandée.',
       'Les sous-titres et transcriptions SC26 sont relus ou traduits à la main à partir de transcriptions automatiques ; les passages inaudibles sont signalés par [inaudible].',
       'La lecture par lecteur d’écran a été vérifiée via l’arbre d’accessibilité de Chromium et l’ordre de la structure taguée, pas avec un vrai lecteur d’écran : la structure du CV industriel répète sa ligne de titre et aucun des deux CV ne balise ses titres de section comme des titres.',
-      'Le rapport de stage IRISA 2021 (PDF, 14 pages, en français) n’a pas de version accessible : le fichier non tagué est proposé tel quel, le critère 13.3 n’est donc pas satisfait.',
+      'Les rapports de stage IRISA 2021 et 2022 (PDF, 14 et 30 pages, en français et en anglais) n’ont pas de version accessible : les fichiers non tagués sont proposés tels quels, le critère 13.3 n’est donc pas satisfait.',
     ],
   },
   audit: {
     label: 'Audit',
     heading: 'Méthode et périmètre.',
     paragraphs: [
-      'Octobre 2026, réaudité le 19 décembre 2026 et mis à jour le 21 décembre 2026 (CV PDF tagués, rapports de stage) — audit automatique avec axe-core (WCAG 2.2 A/AA) sur les 40 routes canoniques, thèmes clair et sombre, desktop et mobile, et les états vidéo et transcription : aucune violation. HTML validé avec Nu : aucune erreur.',
+      'Octobre 2026, réaudité le 19 décembre 2026 et mis à jour les 21 et 22 décembre 2026 (CV PDF tagués, rapports de stage) — audit automatique avec axe-core (WCAG 2.2 A/AA) sur les 40 routes canoniques, thèmes clair et sombre, desktop et mobile, et les états vidéo et transcription : aucune violation. HTML validé avec Nu : aucune erreur.',
       'Les vérifications manuelles ont porté sur le contraste (y compris les indicateurs de focus sur fonds sombres), la structure des titres, la navigation, les formulaires (champs obligatoires, erreurs en ligne, focus), les images, la langue, le reflow et l’espacement du texte à 320 px, le texte à 200 %, la taille des cibles, l’avertissement de nouvel onglet et les parcours au clavier. Il s’agit d’un audit partiel, pas d’une certification RGAA complète.',
       'Sur les 80 critères applicables du RGAA 4.1.2, 79 sont conformes : taux de conformité de 98,75 %. 1 n’est pas conforme ; 26 critères ne s’appliquent pas.',
     ],

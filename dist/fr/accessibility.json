@@ -10,14 +10,14 @@
   },
   "title": "Accessibilité | Mathis Certenais",
   "description": "Déclaration d'accessibilité du portfolio de Mathis Certenais : mesures prises, méthode d'audit, limites connues et contact.",
-  "aiSummary": "La déclaration présente un site visant WCAG 2.2 AA et RGAA 4.1, réaudité le 19 décembre 2026 et mis à jour le 21 décembre 2026 : axe-core sur 40 routes canoniques n’a relevé aucune violation, et des contrôles manuels ont porté sur contraste, clavier, formulaires, reflow, cibles et sous-titres. Elle déclare 79 critères conformes sur 80 applicables (98,75 %), un non conforme (RGAA 13.3 : le rapport de stage 2021 non tagué n’a pas de version accessible), et parle d’audit partiel, non de certification. Deux CV en PDF tagués passent PDF/UA-2 et le rapport ASTEK ré-exporté passe PDF/UA-1 (veraPDF 1.30) ; la lecture par ordre de structure signale encore un titre répété dans le CV industriel.",
+  "aiSummary": "La déclaration présente un site visant WCAG 2.2 AA et RGAA 4.1, réaudité le 19 décembre 2026, mis à jour les 21 et 22 décembre : axe-core sur 40 routes canoniques n’a relevé aucune violation, et des contrôles manuels ont porté sur contraste, clavier, formulaires, reflow, cibles et sous-titres. Elle déclare 79 critères conformes sur 80 applicables (98,75 %), un non conforme (RGAA 13.3 : les rapports 2021 et 2022 non tagués n’ont pas de version accessible), et parle d’audit partiel, non de certification. Deux CV PDF tagués passent PDF/UA-2 et le rapport ASTEK ré-exporté passe PDF/UA-1 (veraPDF 1.30) ; la lecture par ordre de structure signale encore un titre répété dans le CV industriel.",
   "authors": [
     {
       "name": "Mathis Certenais",
       "url": "https://mathiscertenais.com/"
     }
   ],
-  "dateModified": "2026-12-21",
+  "dateModified": "2026-12-22",
   "keywords": [
     "accessibilité",
     "RGAA 4.1",
