@@ -26,6 +26,7 @@ function blockText(block: ArticleBlock): string {
         .map((item) => (typeof item === 'string' ? item : item.text))
         .join(' ')
     case 'figure':
+    case 'gallery':
       return block.caption ?? ''
   }
 }

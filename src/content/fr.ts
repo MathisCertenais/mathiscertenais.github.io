@@ -319,11 +319,19 @@ export const videoItems: VideoItem[] = englishVideos.map((video) => ({
 /**
  * Les onze articles. Titre, chapeau, rubrique, date et texte alternatif de la
  * vignette sont traduits ; le corps vient de `articleBodies` quand il existe.
- * Le reste — numéro, image, source — est hérité de l'anglais.
+ * L'image peut être surchargée pour la langue de la page ; le reste — numéro,
+ * source — est hérité de l'anglais.
  */
 const articleTranslations: Record<
   string,
-  { category: string; date: string; description: string; imageAlt?: string; title: string }
+  {
+    category: string
+    date: string
+    description: string
+    image?: string
+    imageAlt?: string
+    title: string
+  }
 > = {
   'eclat-interview': {
     category: 'Entretien',
@@ -411,9 +419,10 @@ const articleTranslations: Record<
   },
   'ai-lab-virtual-running-coach': {
     category: 'Projet personnel',
-    date: '26 octobre 2026',
+    date: '23 décembre 2026',
     description:
       'Dans ce blog de projet personnel, Mathis Certenais raconte comment une blessure au genou et un dossier de fichiers GPS sont devenus un coach de course virtuel open source — et pourquoi le véritable produit est la méthode derrière lui : un orchestrateur, huit agents spécialisés et une suite de tests qui refuse de laisser un chiffre mentir.',
+    image: '/images/mathis/ai-lab-virtual-running-coach/og.png',
     imageAlt:
       'Bannière de Coach Running en thème sombre : le titre, la devise « Arrête de courir à l’aveugle. », deux écrans de l’application, Coaching et Aujourd’hui, et les formats KMZ · GPX · TCX.',
     title:
@@ -597,7 +606,7 @@ const articleBodies: Record<string, ArticleBlock[]> = {
     { type: 'heading', level: 3, text: 'Concrètement, que remet le coach à un kinésithérapeute ?' },
     {
       type: 'paragraph',
-      text: 'Un rapport exporté, généré localement depuis la base, qui couvre les dix semaines jusqu’au 19 octobre 2026 : 25 courses, 168,8 km, 16 h 55 de temps en mouvement, 4 013 m de dénivelé. Il porte les indicateurs de charge — charge chronique 12,8, charge aiguë 3,0, forme 9,8 —, la répartition de l’intensité face à la cible 80/10/10, ce que j’ai signalé comme douleur, les séances de renforcement et de mobilité avec leur effort perçu, et le kilométrage de chaque paire de chaussures.',
+      text: 'Un rapport exporté, généré par l’application depuis la base, qui couvre les dix semaines jusqu’au 19 octobre 2026 : 25 courses, 168,8 km, 16 h 55 de temps en mouvement, 4 013 m de dénivelé. Il porte les indicateurs de charge — charge chronique 12,8, charge aiguë 3,0, forme 9,8 —, la répartition de l’intensité face à la cible 80/10/10, ce que j’ai signalé comme douleur, les séances de renforcement et de mobilité avec leur effort perçu, et le kilométrage de chaque paire de chaussures.',
     },
     {
       type: 'paragraph',
@@ -618,11 +627,11 @@ const articleBodies: Record<string, ArticleBlock[]> = {
     { type: 'paragraph', text: 'C’est l’architecture, en une phrase.' },
     {
       type: 'paragraph',
-      text: 'La montre enregistre. Le téléphone déplace le fichier. L’**ordinateur portable pense** — et il conserve les données. Dans la version locale, pas de compte, pas de cloud, pas de télémétrie : l’application tourne sur 127.0.0.1, lit des fichiers dans un dossier et écrit dans une base SQLite à côté.',
+      text: 'La montre enregistre. Le téléphone déplace le fichier. L’**ordinateur portable pense** — et il conserve les données. Dans la version locale, rien ne quitte votre machine : pas de compte, pas de cloud, pas de télémétrie. L’application tourne sur 127.0.0.1, lit des fichiers dans un dossier et écrit dans une base SQLite à côté.',
     },
     {
       type: 'paragraph',
-      text: 'Il existe désormais une seconde façon de l’utiliser : la version hébergée du programme pilote, sur invitation. La connexion tient à un code à usage unique envoyé par email via Cloudflare Access ; vos fichiers vivent sur un Mac mini personnel en France, disque chiffré en LUKS, et l’administrateur du serveur peut techniquement les lire. Le coach IA y est désactivé, et vous pouvez exporter ou supprimer vos données dans l’application. Le détail est dans [la notice de confidentialité de Coach Running](https://running.mathiscertenais.com/confidentialite).',
+      text: 'Le second mode est la version hébergée du programme pilote, sur invitation : vous vous connectez avec un code à usage unique envoyé par email via Cloudflare Access ; vos fichiers vivent sur le Mac mini personnel de l’administrateur, chiffré en LUKS, chez lui en France ; l’administrateur peut techniquement les lire ; le coach IA y est désactivé ; l’export et la suppression sont dans l’application. Deux modes, deux contrats. La notice est servie sur /privacy dans l’application et sur [la page de confidentialité de la vitrine Coach Running](https://running.mathiscertenais.com/confidentialite).',
     },
     {
       type: 'paragraph',
@@ -725,6 +734,109 @@ const articleBodies: Record<string, ArticleBlock[]> = {
       type: 'paragraph',
       text: 'Voilà tout le modèle de gestion : dépenser le modèle cher sur les décisions, le bon marché sur l’exécution, et garder le contexte assez stable pour que le cache continue de payer. Le reste, c’est de l’ergonomie.',
     },
+    { type: 'heading', level: 3, text: 'Où tourne-t-il ?' },
+    {
+      type: 'paragraph',
+      text: 'La zone mathiscertenais.com est chez Cloudflare. La vitrine [running.mathiscertenais.com](https://running.mathiscertenais.com/) est sur Cloudflare Pages : des fichiers statiques, zéro JavaScript, zéro cookie, aucune requête externe. L’application [coach.mathiscertenais.com](https://coach.mathiscertenais.com) passe par un tunnel Cloudflare nommé coach-running et par Cloudflare Access : un code à usage unique par email, une liste d’invités, une session de 24 heures. Chaque identité reçoit son espace isolé, data/users/<sha256(email)>, et le coach IA, le registre de modèles et wger sont désactivés en mode serveur. L’adresse en double coach-running.pages.dev redirige en 301 vers le domaine canonique par un Worker Pages en bordure.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Coach Running tourne 7 jours sur 7 sur un Mac mini de 2014 (Intel amd64) posé chez moi : Ubuntu Server 24.04.5, disque interne de 1 To chiffré en LUKS (phrase secrète demandée au démarrage), Docker CE 29.10.2 et Compose v5.8.1, relié à la box en Wi-Fi, tunnel Cloudflare en http2, restart: unless-stopped. Le service tient tant que le mini, la box et l’électricité tiennent ; la vitrine sur Pages reste accessible même si le mini s’arrête. Le mini remplace la machine virtuelle de préproduction qui tournait sur mon ordinateur portable, supprimée après le transfert, une fois les données vérifiées par empreinte SHA-256 et le volume coach_coach-data restauré.',
+    },
+    { type: 'heading', level: 3, text: 'À quoi ressemble l’application pour le coureur ?' },
+    {
+      type: 'paragraph',
+      text: 'L’application est une PWA pensée d’abord pour le téléphone : cinq onglets en bas — Aujourd’hui, Activités, Coaching, Plan, Plus —, un thème sombre et un thème clair, l’installation depuis le navigateur, une bannière hors ligne et un partage de fichier pour importer depuis une autre application. Les autres écrans couvrent l’agenda hebdomadaire dans Plan, la nutrition, les statistiques, les records, les objectifs, la carte de chaleur et le profil. Pas de magasin d’applications, pas de code natif.',
+    },
+    {
+      type: 'paragraph',
+      text: 'L’import accepte KMZ, GPX, TCX et FIT, ainsi que les archives Strava telles qu’elles sont exportées (.gpx.gz, .tcx.gz, .fit.gz ; les photos sont ignorées) avec un rapport qui dit ce qui a été importé, ce qui était un doublon, ce qui n’avait pas de GPS et ce qui était illisible. Une course peut être supprimée ou exclue de façon réversible ; une paire de chaussures peut être créée avec les kilomètres déjà courus puis modifiée ; le poids et les objectifs s’éditent.',
+    },
+    {
+      type: 'paragraph',
+      text: 'La pile : Python 3.12, FastAPI, SQLite de la bibliothèque standard, aucune dépendance d’exécution au-delà de fastapi et uvicorn, et un front en HTML/CSS/JS sans étape de build, empaqueté en PWA.',
+    },
+    {
+      type: 'paragraph',
+      text: 'L’application en cinq écrans : Aujourd’hui, une course, Coaching, Importer et Plus.',
+    },
+    {
+      type: 'gallery',
+      caption:
+        'Captures de l’application avec un jeu de données synthétique (données de démonstration, aucune donnée réelle d’utilisateur). La galerie interactive avec zoom et surbrillances est sur [l’aperçu de la vitrine Coach Running](https://running.mathiscertenais.com/#apercu).',
+      images: [
+        {
+          image: '/images/mathis/ai-lab-virtual-running-coach/screens/today.webp',
+          alt: 'Écran Aujourd’hui de Coach Running : état d’entraînement (charge chronique 60, charge aiguë 45, forme +14,8), charge en baisse, 75,6 % facile sur 28 jours, prochaine séance du plan et dernières courses.',
+        },
+        {
+          image: '/images/mathis/ai-lab-virtual-running-coach/screens/activity.webp',
+          alt: 'Écran d’une course de Coach Running : carte du parcours, distance 17,4 km, temps en mouvement 1:40:30, allure moyenne 5:46 /km, dénivelé positif 55 m, onglets d’analyse et graphique d’allure par kilomètre.',
+        },
+        {
+          image: '/images/mathis/ai-lab-virtual-running-coach/screens/coaching.webp',
+          alt: 'Écran Coaching de Coach Running, onglet Intensité (80/20) : facile 75,6 %, modérée 12,0 % et intense 12,4 % sur les 28 derniers jours comparées à la cible 80/20, avec la rubrique « Comment est-ce calculé ? ».',
+        },
+        {
+          image: '/images/mathis/ai-lab-virtual-running-coach/screens/import.webp',
+          alt: 'Écran Importer de Coach Running : dépôt de fichiers Course à pied (OpenTracks KMZ, Strava GPX, Garmin TCX, Garmin FIT, archives gzip, ZIP), nutrition, poids et pas, renforcement et mobilité.',
+        },
+        {
+          image: '/images/mathis/ai-lab-virtual-running-coach/screens/more.webp',
+          alt: 'Écran Plus de Coach Running : ajout de courses, nutrition, statistiques, records, carte de chaleur, objectifs, profil, langue, thème et recharger les données.',
+        },
+      ],
+    },
+    { type: 'heading', level: 3, text: 'Comment la charge s’affiche-t-elle dans l’application ?' },
+    {
+      type: 'paragraph',
+      text: 'L’évolution de la charge s’affiche en langage clair. Sous les anneaux de l’écran Aujourd’hui, une ligne dit « Charge stable », « Charge en hausse (1,6× ta base) » ou « Charge en forte hausse », suivie d’une action concrète ; quand un plan de course est à moins de 14 jours, un bloc « Course · J-10 » montre la distance, la consigne adaptée à la course et la ligne de forme, sur les écrans Aujourd’hui et Plan.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Aucun pourcentage de risque de blessure, aucun vocabulaire médical : l’ACWR compare 7 jours de charge à une base de 28 jours, la zone 0,8–1,3 est débattue, et ce n’est ni un score de risque ni une prédiction de blessure. **Coach Running est un outil d’entraînement, pas un dispositif médical.**',
+    },
+    { type: 'heading', level: 3, text: 'Qui la teste ?' },
+    {
+      type: 'paragraph',
+      text: 'Un premier testeur bêta, benatsf sur GitHub, a ouvert 29 tickets sur GitHub le 22 décembre (#11 à #39). Les 29 sont corrigés et fermés dans la v0.2.0. Une première pull request externe (#40, dantebo3010) a été relue puis fermée : elle faisait doublon avec un correctif en cours et son test n’était pas collecté ; j’ai remercié l’auteur publiquement sur la PR. Le pilote est déjà entre les mains de trois coureurs.',
+    },
+    { type: 'heading', level: 3, text: 'Qu’est-ce que les correctifs ont changé dans les chiffres ?' },
+    {
+      type: 'paragraph',
+      text: 'Les corrections scientifiques viennent de la même boucle : le dénivelé positif ne dépend plus de la fréquence d’enregistrement (#11), les autres sports sont exclus des statistiques de course (#12), un plan de course se termine le jour de la course (#13), le volume de départ suit le niveau réel (#14), la sortie longue reste toujours la plus longue (#15), le jour local suit COACH_TIMEZONE (#17), la charge RPE est calibrée sur l’athlète (#37), l’allure ajustée au dénivelé utilise le polynôme de coût énergétique de Minetti (#38), et un cache par activité garde les pages rapides.',
+    },
+    { type: 'heading', level: 3, text: 'Peut-on partager ses données avec un coach ?' },
+    {
+      type: 'paragraph',
+      text: 'Le partage avec un coach est la seule fonction qui ouvre les données à quelqu’un d’autre, et il est construit comme un accord explicite (ADR-0014) : l’athlète nomme l’adresse email d’un coach, le consentement est enregistré, chaque lecture est journalisée là où l’athlète peut la voir, et la révocation coupe l’accès immédiatement. Une case séparée ajoute un indicateur de douleur — un booléen et un compteur sur 14 jours, jamais le lieu ni le détail. Le coach voit une projection en lecture seule : charge, forme, ACWR, répartition 80/20, sept derniers jours et dix dernières sorties sans identifiant. Rien n’est copié dans l’espace du coach.',
+    },
+    { type: 'heading', level: 3, text: 'Et la vitrine, et les moteurs de recherche IA ?' },
+    {
+      type: 'paragraph',
+      text: 'La vitrine est un site bilingue sur Cloudflare Pages : 14 pages en français et en anglais — la page d’accueil, la page pilote, la notice de confidentialité, trois guides dans les deux langues (ACWR, export depuis Strava, auto-hébergement) et un lexique de 21 termes dans les deux langues. Ce sont des fichiers HTML et CSS statiques : aucun JavaScript, aucun cookie, aucune requête externe. On y trouve les alternates hreflang, du JSON-LD (WebSite, SoftwareApplication, Person, FAQPage, HowTo, TechArticle, DefinedTermSet), llms.txt et llms-full.txt, un robots.txt qui nomme les robots d’IA, un sitemap de 14 URL, IndexNow et un og.png.',
+    },
+    {
+      type: 'paragraph',
+      text: 'La vitrine dit le problème, le système et la preuve à sa manière, à la deuxième personne du singulier : « Tu enregistres chacune de tes courses. Et tu ne sais toujours pas si tu en fais trop. » ([le problème](https://running.mathiscertenais.com/#probleme)), « Trois étapes. Aucune boîte noire. » ([comment ça marche](https://running.mathiscertenais.com/#systeme)) et « Des formules publiées, pas des scores maison. » ([pourquoi c’est fiable](https://running.mathiscertenais.com/#preuves)). La [version anglaise](https://running.mathiscertenais.com/en/) dit la même chose.',
+    },
+    {
+      type: 'paragraph',
+      text: 'La galerie de captures a son zoom natif : une boîte de dialogue modale HTML sans JavaScript, un carrousel au clavier avec flèches et Échap, des loupes au survol ×2 sur ordinateur, des surbrillances numérotées et une légende sur les chiffres clés, et les captures françaises et anglaises refaites sur l’application actuelle.',
+    },
+    { type: 'heading', level: 3, text: 'Comment essayer ?' },
+    {
+      type: 'paragraph',
+      text: 'Coach Running tourne 7 jours sur 7 sur un Mac mini de 2014 posé chez moi, chiffré en LUKS, derrière un tunnel Cloudflare et une connexion Access. Le code reste ouvert (AGPL-3.0) : vous pouvez l’installer chez vous, ou rejoindre le programme pilote — gratuit, sur candidature, quelques places à la fois. Trois coureurs l’utilisent déjà ; le premier d’entre eux a ouvert 29 tickets en une journée, et les 29 sont corrigés.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Le pilote, c’est la version hébergée : vous candidatez avec la montre ou l’application que vous utilisez, le nombre de courses par semaine et votre objectif, et la réponse arrive sous quelques jours. S’il reste une place, vous recevez une invitation par email et vous vous connectez avec un code à usage unique, sans mot de passe. Candidature sur [la page du programme pilote](https://running.mathiscertenais.com/pilote). [Déjà invité ? Ouvrir l’app](https://coach.mathiscertenais.com).',
+    },
+    {
+      type: 'paragraph',
+      text: 'Si vous préférez l’héberger vous-même, le code est [sur GitHub sous AGPL-3.0](https://github.com/MathisCertenais/open-running-coach), avec [le guide d’auto-hébergement](https://running.mathiscertenais.com/guides/auto-heberger). Trois guides répondent aux premières questions : [l’ACWR et la charge](https://running.mathiscertenais.com/guides/acwr), [l’export depuis Strava](https://running.mathiscertenais.com/guides/exporter-strava) et le [lexique de 21 termes](https://running.mathiscertenais.com/lexique). Deux versions étiquetées existent, toutes deux datées du 22 décembre 2026 : [v0.2.0](https://github.com/MathisCertenais/open-running-coach/releases/tag/v0.2.0) — l’application mobile, un déploiement hébergé, l’espace coach et les 29 corrections du premier testeur bêta ; [v0.2.1](https://github.com/MathisCertenais/open-running-coach/releases/tag/v0.2.1) — la vitrine en anglais, les données structurées et les fichiers pour les moteurs de recherche IA. La [vitrine française](https://running.mathiscertenais.com/) est en ligne.',
+    },
     { type: 'heading', level: 3, text: 'Et ensuite ?' },
     {
       type: 'paragraph',
@@ -740,127 +852,11 @@ const articleBodies: Record<string, ArticleBlock[]> = {
     },
     {
       type: 'paragraph',
-      text: 'Le reste est déjà dans le dépôt : un coach de course virtuel open source, 1 253 tests, 14 décisions d’architecture (ADR), 11 notes de recherche avec citations, et onze outils en lecture seule que le coach peut appeler pour répondre à des questions sur mes propres données.',
+      text: 'Le reste est déjà dans le dépôt : un coach de course virtuel open source, 1 253 tests (pytest -q), 14 décisions d’architecture (ADR), 11 notes de recherche avec citations, et onze outils en lecture seule dans app/coach_tools.py que le coach peut appeler pour répondre à des questions sur mes propres données.',
     },
     {
       type: 'paragraph',
       text: 'C’est la direction que je veux donner à ce projet : le même raisonnement logistique appliqué à plus petite échelle, à ciel ouvert. La recherche derrière est ici : [mathiscertenais.com/research](https://mathiscertenais.com/research/).',
-    },
-    { type: 'heading', level: 2, text: 'Mise à jour — décembre 2026' },
-    {
-      type: 'paragraph',
-      text: 'Cet entretien a été enregistré en octobre 2026. Deux mois plus tard, le projet a deux versions étiquetées, un pilote hébergé et un premier testeur extérieur. Les réponses ci-dessus sont restées telles quelles ; les faits qui suivent sont l’état au 23 décembre 2026.',
-    },
-    { type: 'heading', level: 3, text: 'Qu’est-ce qui est sorti depuis octobre ?' },
-    { type: 'paragraph', text: 'Deux versions étiquetées, le 22 décembre 2026 :' },
-    {
-      type: 'list',
-      ordered: false,
-      items: [
-        '[v0.2.0](https://github.com/MathisCertenais/open-running-coach/releases/tag/v0.2.0) — l’application mobile, un déploiement hébergé, l’espace coach et les 29 corrections du premier testeur bêta.',
-        '[v0.2.1](https://github.com/MathisCertenais/open-running-coach/releases/tag/v0.2.1) — la vitrine en anglais, les données structurées et les fichiers pour les moteurs de recherche IA.',
-      ],
-    },
-    {
-      type: 'paragraph',
-      text: 'main est en avance sur la v0.2.1, sans étiquette pour l’instant : un statut de charge en langage clair sur l’écran Aujourd’hui, un bloc avant-course quand une course planifiée est à moins de 14 jours, et une galerie de captures avec zoom natif et surbrillances numérotées, avec les captures françaises et anglaises refaites sur l’application actuelle. Le dépôt compte aujourd’hui : 1 253 tests (pytest -q), 14 décisions d’architecture (ADR), 11 notes de recherche avec citations et onze outils en lecture seule dans app/coach_tools.py. La pile n’a pas bougé : Python 3.12, FastAPI, SQLite de la bibliothèque standard, aucune dépendance d’exécution au-delà de fastapi et uvicorn, et un front en HTML/CSS/JS sans étape de build, empaqueté en PWA.',
-    },
-    { type: 'heading', level: 3, text: 'Où est-ce hébergé maintenant ?' },
-    {
-      type: 'paragraph',
-      text: 'La zone mathiscertenais.com est passée chez Cloudflare. La vitrine [running.mathiscertenais.com](https://running.mathiscertenais.com/) est sur Cloudflare Pages : des fichiers statiques, zéro JavaScript, zéro cookie, aucune requête externe. L’application [coach.mathiscertenais.com](https://coach.mathiscertenais.com) passe par un tunnel Cloudflare nommé coach-running et par Cloudflare Access : un code à usage unique par email, une liste d’invités, une session de 24 heures. Chaque identité reçoit son espace isolé, data/users/<sha256(email)>, et le coach IA, le registre de modèles et wger sont désactivés en mode serveur. L’adresse en double coach-running.pages.dev redirige en 301 vers le domaine canonique par un Worker Pages en bordure.',
-    },
-    {
-      type: 'paragraph',
-      text: 'Aujourd’hui, Coach Running tourne 7 jours sur 7 sur un Mac mini de 2014 (Intel amd64) posé chez moi : Ubuntu Server 24.04.5, disque interne de 1 To chiffré en LUKS (phrase secrète demandée au démarrage), Docker CE 29.10.2 et Compose v5.8.1, relié à la box en Wi-Fi, tunnel Cloudflare en http2, restart: unless-stopped. Le service tient tant que le mini, la box et l’électricité tiennent ; la vitrine sur Pages reste accessible même si le mini s’arrête. Le mini remplace la machine virtuelle de préproduction qui tournait sur mon ordinateur portable, supprimée après le transfert, une fois les données vérifiées par empreinte SHA-256 et le volume coach_coach-data restauré.',
-    },
-    {
-      type: 'paragraph',
-      text: 'Deux modes, deux contrats. Dans la version locale, rien ne quitte votre machine : pas de compte, pas de cloud, pas de télémétrie. Dans le pilote hébergé, sur invitation, vous vous connectez avec un code à usage unique envoyé par email via Cloudflare Access ; vos fichiers vivent sur le Mac mini personnel de l’administrateur, chiffré en LUKS, chez lui en France ; l’administrateur peut techniquement les lire ; le coach IA est désactivé ; l’export et la suppression sont dans l’application. La notice est servie sur /privacy dans l’application et sur [la page de confidentialité de la vitrine Coach Running](https://running.mathiscertenais.com/confidentialite).',
-    },
-    { type: 'heading', level: 3, text: 'Qu’est-ce qui change pour le coureur ?' },
-    {
-      type: 'paragraph',
-      text: 'L’application est maintenant une PWA pensée d’abord pour le téléphone : cinq onglets en bas — Aujourd’hui, Activités, Coaching, Plan, Plus —, un thème sombre et un thème clair, l’installation depuis le navigateur, une bannière hors ligne et un partage de fichier pour importer depuis une autre application. Les autres écrans couvrent l’agenda hebdomadaire dans Plan, la nutrition, les statistiques, les records, les objectifs, la carte de chaleur et le profil. Pas de magasin d’applications, pas de code natif.',
-    },
-    {
-      type: 'paragraph',
-      text: 'L’import accepte KMZ, GPX, TCX et désormais FIT, ainsi que les archives Strava telles qu’elles sont exportées (.gpx.gz, .tcx.gz, .fit.gz ; les photos sont ignorées) avec un rapport qui dit ce qui a été importé, ce qui était un doublon, ce qui n’avait pas de GPS et ce qui était illisible. Une course peut être supprimée ou exclue de façon réversible ; une paire de chaussures peut être créée avec les kilomètres déjà courus puis modifiée ; le poids et les objectifs s’éditent.',
-    },
-    {
-      type: 'paragraph',
-      text: 'Le partage avec un coach est la seule fonction qui ouvre les données à quelqu’un d’autre, et il est construit comme un accord explicite (ADR-0014) : l’athlète nomme l’adresse email d’un coach, le consentement est enregistré, chaque lecture est journalisée là où l’athlète peut la voir, et la révocation coupe l’accès immédiatement. Une case séparée ajoute un indicateur de douleur — un booléen et un compteur sur 14 jours, jamais le lieu ni le détail. Le coach voit une projection en lecture seule : charge, forme, ACWR, répartition 80/20, sept derniers jours et dix dernières sorties sans identifiant. Rien n’est copié dans l’espace du coach.',
-    },
-    {
-      type: 'paragraph',
-      text: 'Les corrections scientifiques viennent de la même boucle : le dénivelé positif ne dépend plus de la fréquence d’enregistrement (#11), les autres sports sont exclus des statistiques de course (#12), un plan de course se termine le jour de la course (#13), le volume de départ suit le niveau réel (#14), la sortie longue reste toujours la plus longue (#15), le jour local suit COACH_TIMEZONE (#17), la charge RPE est calibrée sur l’athlète (#37), l’allure ajustée au dénivelé utilise le polynôme de coût énergétique de Minetti (#38), et un cache par activité garde les pages rapides.',
-    },
-    {
-      type: 'paragraph',
-      text: 'L’évolution de la charge s’affiche en langage clair. Sous les anneaux de l’écran Aujourd’hui, une ligne dit « Charge stable », « Charge en hausse (1,6× ta base) » ou « Charge en forte hausse », suivie d’une action concrète ; quand un plan de course est à moins de 14 jours, un bloc « Course · J-10 » montre la distance, la consigne adaptée à la course et la ligne de forme, sur les écrans Aujourd’hui et Plan. Aucun pourcentage de risque de blessure, aucun vocabulaire médical : l’ACWR compare 7 jours de charge à une base de 28 jours, la zone 0,8–1,3 est débattue, et ce n’est ni un score de risque ni une prédiction de blessure. **Coach Running est un outil d’entraînement, pas un dispositif médical.**',
-    },
-    { type: 'heading', level: 3, text: 'À quoi ressemble l’application aujourd’hui ?' },
-    {
-      type: 'paragraph',
-      text: 'L’application en cinq écrans : Aujourd’hui, une course, Coaching, Importer et Plus.',
-    },
-    {
-      type: 'figure',
-      image: '/images/mathis/ai-lab-virtual-running-coach/screens/today.webp',
-      alt: 'Écran Aujourd’hui de Coach Running : état d’entraînement (charge chronique 60, charge aiguë 45, forme +14,8), charge en baisse, 75,6 % facile sur 28 jours, prochaine séance du plan et dernières courses.',
-      caption:
-        'Captures de l’application avec un jeu de données synthétique (données de démonstration, aucune donnée réelle d’utilisateur). La galerie interactive avec zoom et surbrillances est sur [l’aperçu de la vitrine Coach Running](https://running.mathiscertenais.com/#apercu).',
-    },
-    {
-      type: 'figure',
-      image: '/images/mathis/ai-lab-virtual-running-coach/screens/activity.webp',
-      alt: 'Écran d’une course de Coach Running : carte du parcours, distance 17,4 km, temps en mouvement 1:40:30, allure moyenne 5:46 /km, dénivelé positif 55 m, onglets d’analyse et graphique d’allure par kilomètre.',
-    },
-    {
-      type: 'figure',
-      image: '/images/mathis/ai-lab-virtual-running-coach/screens/coaching.webp',
-      alt: 'Écran Coaching de Coach Running, onglet Intensité (80/20) : facile 75,6 %, modérée 12,0 % et intense 12,4 % sur les 28 derniers jours comparées à la cible 80/20, avec la rubrique « Comment est-ce calculé ? ».',
-    },
-    {
-      type: 'figure',
-      image: '/images/mathis/ai-lab-virtual-running-coach/screens/import.webp',
-      alt: 'Écran Importer de Coach Running : dépôt de fichiers Course à pied (OpenTracks KMZ, Strava GPX, Garmin TCX, Garmin FIT, archives gzip, ZIP), nutrition, poids et pas, renforcement et mobilité.',
-    },
-    {
-      type: 'figure',
-      image: '/images/mathis/ai-lab-virtual-running-coach/screens/more.webp',
-      alt: 'Écran Plus de Coach Running : ajout de courses, nutrition, statistiques, records, carte de chaleur, objectifs, profil, langue, thème et recharger les données.',
-    },
-    { type: 'heading', level: 3, text: 'Et la vitrine, et les moteurs de recherche IA ?' },
-    {
-      type: 'paragraph',
-      text: 'La vitrine est devenue un site bilingue sur Cloudflare Pages : 14 pages en français et en anglais — la page d’accueil, la page pilote, la notice de confidentialité, trois guides dans les deux langues (ACWR, export depuis Strava, auto-hébergement) et un lexique de 21 termes dans les deux langues. Ce sont des fichiers HTML et CSS statiques : aucun JavaScript, aucun cookie, aucune requête externe. On y trouve les alternates hreflang, du JSON-LD (WebSite, SoftwareApplication, Person, FAQPage, HowTo, TechArticle, DefinedTermSet), llms.txt et llms-full.txt, un robots.txt qui nomme les robots d’IA, un sitemap de 14 URL, IndexNow et un og.png.',
-    },
-    {
-      type: 'paragraph',
-      text: 'La vitrine dit le problème, le système et la preuve à sa manière, à la deuxième personne du singulier : « Tu enregistres chacune de tes courses. Et tu ne sais toujours pas si tu en fais trop. » ([le problème](https://running.mathiscertenais.com/#probleme)), « Trois étapes. Aucune boîte noire. » ([comment ça marche](https://running.mathiscertenais.com/#systeme)) et « Des formules publiées, pas des scores maison. » ([pourquoi c’est fiable](https://running.mathiscertenais.com/#preuves)). La [version anglaise](https://running.mathiscertenais.com/en/) dit la même chose.',
-    },
-    {
-      type: 'paragraph',
-      text: 'Depuis la v0.2.1, la galerie de captures a son zoom natif : une boîte de dialogue modale HTML sans JavaScript, un carrousel au clavier avec flèches et Échap, des loupes au survol ×2 sur ordinateur, des surbrillances numérotées et une légende sur les chiffres clés, et les captures françaises et anglaises refaites sur l’application actuelle.',
-    },
-    { type: 'heading', level: 3, text: 'Qui la teste ?' },
-    {
-      type: 'paragraph',
-      text: 'Un premier testeur bêta, benatsf sur GitHub, a ouvert 29 tickets sur GitHub le 22 décembre (#11 à #39). Les 29 sont corrigés et fermés dans la v0.2.0. Une première pull request externe (#40, dantebo3010) a été relue puis fermée : elle faisait doublon avec un correctif en cours et son test n’était pas collecté ; j’ai remercié l’auteur publiquement sur la PR. Le pilote est déjà entre les mains de trois coureurs.',
-    },
-    { type: 'heading', level: 3, text: 'Comment essayer ?' },
-    {
-      type: 'paragraph',
-      text: 'Aujourd’hui, Coach Running tourne 7 jours sur 7 sur un Mac mini de 2014 posé chez moi, chiffré en LUKS, derrière un tunnel Cloudflare et une connexion Access. Le code reste ouvert (AGPL-3.0) : vous pouvez l’installer chez vous, ou rejoindre le programme pilote — gratuit, sur candidature, quelques places à la fois. Trois coureurs l’utilisent déjà ; le premier d’entre eux a ouvert 29 tickets en une journée, et les 29 sont corrigés.',
-    },
-    {
-      type: 'paragraph',
-      text: 'Le pilote, c’est la version hébergée : vous candidatez avec la montre ou l’application que vous utilisez, le nombre de courses par semaine et votre objectif, et la réponse arrive sous quelques jours. S’il reste une place, vous recevez une invitation par email et vous vous connectez avec un code à usage unique, sans mot de passe. Candidature sur [la page du programme pilote](https://running.mathiscertenais.com/pilote). [Déjà invité ? Ouvrir l’app](https://coach.mathiscertenais.com).',
-    },
-    {
-      type: 'paragraph',
-      text: 'Si vous préférez l’héberger vous-même, le code est [sur GitHub sous AGPL-3.0](https://github.com/MathisCertenais/open-running-coach), avec [le guide d’auto-hébergement](https://running.mathiscertenais.com/guides/auto-heberger). Trois guides répondent aux premières questions : [l’ACWR et la charge](https://running.mathiscertenais.com/guides/acwr), [l’export depuis Strava](https://running.mathiscertenais.com/guides/exporter-strava) et le [lexique de 21 termes](https://running.mathiscertenais.com/lexique). Les versions sont [v0.2.0](https://github.com/MathisCertenais/open-running-coach/releases/tag/v0.2.0) et [v0.2.1](https://github.com/MathisCertenais/open-running-coach/releases/tag/v0.2.1) ; la [vitrine française](https://running.mathiscertenais.com/) est en ligne.',
     },
     { type: 'heading', level: 2, text: 'Sources' },
     {

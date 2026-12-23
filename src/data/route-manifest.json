@@ -333,8 +333,8 @@
   "page": "article:ai-lab-virtual-running-coach",
   "title": "How I Created an AI Lab to Launch My Open-Source Virtual Running Coach | Mathis Certenais",
   "description": "In this side-project blog, Mathis Certenais explains how a knee injury and a folder of GPS files became an open-source virtual running coach — and why the real product is the method behind it: one orchestrator, eight specialist agents, and a test suite that refuses to let a number lie.",
-  "ogImage": "/images/mathis/ai-lab-virtual-running-coach/og.png",
-  "ogImageAlt": "Dark-theme Coach Running banner: the title, the French tagline “Arrête de courir à l’aveugle.”, two app screens, Coaching and Today, and the recording formats KMZ · GPX · TCX."
+  "ogImage": "/images/mathis/ai-lab-virtual-running-coach/og-en.png",
+  "ogImageAlt": "Coach Running banner: the orange logo and wordmark, the headline “You record every run. And you still don’t know whether you are doing too much.”, the Coaching and Today app screens, and the formats KMZ · GPX · TCX · FIT."
  },
  {
   "path": "/writing/ai-lab-virtual-running-coach",
@@ -342,8 +342,8 @@
   "page": "article:ai-lab-virtual-running-coach",
   "title": "How I Created an AI Lab to Launch My Open-Source Virtual Running Coach | Mathis Certenais",
   "description": "In this side-project blog, Mathis Certenais explains how a knee injury and a folder of GPS files became an open-source virtual running coach — and why the real product is the method behind it: one orchestrator, eight specialist agents, and a test suite that refuses to let a number lie.",
-  "ogImage": "/images/mathis/ai-lab-virtual-running-coach/og.png",
-  "ogImageAlt": "Dark-theme Coach Running banner: the title, the French tagline “Arrête de courir à l’aveugle.”, two app screens, Coaching and Today, and the recording formats KMZ · GPX · TCX.",
+  "ogImage": "/images/mathis/ai-lab-virtual-running-coach/og-en.png",
+  "ogImageAlt": "Coach Running banner: the orange logo and wordmark, the headline “You record every run. And you still don’t know whether you are doing too much.”, the Coaching and Today app screens, and the formats KMZ · GPX · TCX · FIT.",
   "robots": "noindex, follow"
  },
  {

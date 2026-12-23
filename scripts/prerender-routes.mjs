@@ -231,7 +231,7 @@ function chapter({ heading, label: chapterLabel, paragraphs }) {
   return [label(chapterLabel), h2(heading), ...paragraphs.map(p)].join('\n      ')
 }
 
-/** A figure with a caption keeps the caption; the image itself is React's job. */
+/** A figure or a gallery keeps its caption; the images themselves are React's job. */
 function articleBlock(block) {
   switch (block.type) {
     case 'paragraph':
@@ -248,6 +248,7 @@ function articleBlock(block) {
         block.ordered,
       )
     case 'figure':
+    case 'gallery':
       return block.caption ? `<p class="prerendered__caption">${inline(block.caption)}</p>` : ''
     default:
       return ''

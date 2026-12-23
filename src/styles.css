@@ -2336,6 +2336,48 @@ figure {
   border-radius: var(--radius-lg);
 }
 
+/* A gallery is one row of figures that scrolls horizontally inside a column of
+   prose: scrolling cannot be allowed to widen the page itself. The strip is the
+   scroll container and the focus target — tabbing to it and using the arrow
+   keys scrolls the row — and its scrollbar is left visible, since on a desktop
+   it is the only cue that there is more to the right. */
+.article-gallery .article-gallery__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(200px, 64vw, 280px);
+  gap: 16px;
+  margin: 0;
+  padding: 6px 6px 12px;
+  align-items: start;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 6px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-light) transparent;
+}
+
+/* Older WebKit has no scrollbar-color: paint the same thin thumb by hand. */
+.article-gallery .article-gallery__track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.article-gallery .article-gallery__track::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-sm);
+  background: var(--text-light);
+}
+
+.article-gallery .article-gallery__track > li {
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.article-gallery .article-gallery__track:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
 .figure-lightbox {
   position: fixed;
   z-index: 10000;

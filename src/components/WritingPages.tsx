@@ -55,11 +55,13 @@ function renderInline(text: string, newTabLabel?: string): ReactNode[] {
 
 function ArticleBlocks({
   blocks,
+  galleryLabel,
   newTabLabel,
   onZoom,
   zoomLabel,
 }: {
   blocks: ArticleBlock[]
+  galleryLabel: string
   newTabLabel?: string
   onZoom: (image: ImagePreview) => void
   zoomLabel: string
@@ -99,6 +101,33 @@ function ArticleBlocks({
                 >
                   <img alt={block.alt} loading="lazy" src={block.image} />
                 </button>
+                {block.caption ? (
+                  <figcaption>{renderInline(block.caption, newTabLabel)}</figcaption>
+                ) : null}
+              </figure>
+            )
+          // The strip scrolls horizontally, so it is a focusable region: a
+          // keyboard user tabs to it and scrolls the row with the arrow keys,
+          // then tabs through the zoom buttons inside it.
+          case 'gallery':
+            return (
+              <figure className="article-figure article-gallery" key={index}>
+                <ul aria-label={galleryLabel} className="article-gallery__track" tabIndex={0}>
+                  {block.images.map((image, imageIndex) => (
+                    <li key={imageIndex}>
+                      <button
+                        aria-label={`${zoomLabel} — ${image.alt}`}
+                        className="figure-zoom"
+                        onClick={() =>
+                          onZoom({ alt: image.alt, caption: block.caption, src: image.image })
+                        }
+                        type="button"
+                      >
+                        <img alt={image.alt} loading="lazy" src={image.image} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
                 {block.caption ? (
                   <figcaption>{renderInline(block.caption, newTabLabel)}</figcaption>
                 ) : null}
@@ -186,6 +215,7 @@ export function ArticlePage({ articleId }: { articleId: string }) {
             <>
               <ArticleBlocks
                 blocks={article.body}
+                galleryLabel={strings.a11y.galleryScroll}
                 newTabLabel={strings.a11y.newTab}
                 onZoom={setPreview}
                 zoomLabel={strings.a11y.openFigure}

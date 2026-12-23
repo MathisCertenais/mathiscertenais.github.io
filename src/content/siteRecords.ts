@@ -774,9 +774,9 @@ export const articleRecords: Record<ArticleId, ArticleRecord> = {
   'ai-lab-virtual-running-coach': {
     id: 'ai-lab-virtual-running-coach',
     schemaType: 'Article',
-    // Published 26 October 2026; the physiotherapy report section was added on
-    // 28 October 2026 (commit bfc8434).
-    dateModified: { en: '2026-10-28', fr: '2026-10-28' },
+    // First published 26 October 2026; rewritten in place on 23 December 2026
+    // (the displayed date and JSON-LD datePublished follow the current version).
+    dateModified: { en: '2026-12-23', fr: '2026-12-23' },
     authors: [mathis],
     keywords: {
       en: [
@@ -829,8 +829,8 @@ export const articleRecords: Record<ArticleId, ArticleRecord> = {
       { name: 'IRISA', type: 'Organization' },
     ],
     aiSummary: {
-      en: 'A knee injury and a folder of GPS files led to an open-source virtual running coach that computes VO2max, training load and injury signals on the laptop, with no account and no cloud. The article is also a case study of the method: one orchestrator, eight specialist agents with disjoint ownership, and a cost model that spends the expensive model on decisions and the cheap one on execution. The report it exports for a physiotherapist is what makes the collected data worth keeping.',
-      fr: 'Une blessure au genou et un dossier de fichiers GPS ont donné naissance à un coach de course open source qui calcule VO2max, charge d’entraînement et signaux de blessure sur l’ordinateur portable, sans compte ni cloud. L’article est aussi l’étude de cas d’une méthode : un orchestrateur, huit agents spécialisés aux périmètres disjoints, et un modèle de coût qui réserve le modèle cher aux décisions et le moins cher à l’exécution. L’export destiné au kinésithérapeute est ce qui rend ces données dignes d’être conservées.',
+      en: 'A knee injury and a folder of GPS files led to Coach Running, an open-source virtual running coach that computes VO2max, training load and its variation (ACWR), form and intensity distribution from watch files — on a laptop, or in an invited hosted pilot on a personal encrypted Mac mini; a training tool, not a medical device. The article is also a case study of the method: one orchestrator, eight specialist agents with disjoint ownership, and a cost model that spends the expensive model on decisions and the cheap one on execution. The report it exports for a physiotherapist is what makes the collected data worth keeping.',
+      fr: 'Une blessure au genou et un dossier de fichiers GPS ont donné naissance à Coach Running, un coach de course open source qui calcule VO2max, charge d’entraînement et son évolution (ACWR), forme et répartition de l’intensité à partir des fichiers de montre — sur un ordinateur portable, ou dans un pilote hébergé sur invitation sur un Mac mini personnel chiffré ; un outil d’entraînement, pas un dispositif médical. L’article est aussi l’étude de cas d’une méthode : un orchestrateur, huit agents spécialisés aux périmètres disjoints, et un modèle de coût : le modèle cher aux décisions, le moins cher à l’exécution. L’export destiné au kinésithérapeute rend ces données dignes d’être conservées.',
     },
   },
 
