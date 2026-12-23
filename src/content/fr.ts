@@ -317,7 +317,7 @@ export const videoItems: VideoItem[] = englishVideos.map((video) => ({
 }))
 
 /**
- * Les onze articles. Titre, chapeau, rubrique, date et texte alternatif de la
+ * Les douze articles. Titre, chapeau, rubrique, date et texte alternatif de la
  * vignette sont traduits ; le corps vient de `articleBodies` quand il existe.
  * L'image peut être surchargée pour la langue de la page ; le reste — numéro,
  * source — est hérité de l'anglais.

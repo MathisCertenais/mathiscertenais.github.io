@@ -37,6 +37,7 @@ refuses a committed `dist/` that differs from that build. Bypass only with
 | --- | --- |
 | `src/content/en.ts` | **Source of truth**: identity, profile, research, articles, videos, card |
 | `src/content/fr.ts` | French identity and page copy, article metadata, translated article bodies |
+| `src/content/siteRecords.ts`, `src/content/siteMetadata.ts` | Machine-readable editorial records and the per-route JSON-LD / `site-metadata@1` layer; `aiSummary` is 80–700 characters and 2–3 sentences, enforced by `check:routes` |
 | `src/locales.ts` | Interface chrome strings, both languages |
 | `src/data/route-manifest.json` | Every public route: canonical, title, description, `page` id |
 | `src/components/` | Pages and sections; one file per page or shared section |
@@ -52,11 +53,17 @@ refuses a committed `dist/` that differs from that build. Bypass only with
   `date`, `title`, `description`, `href`, `image`, `imageAlt`, `body`, optional `sourceHref`
   and `status`. `ArticleId` is a closed union: a new article means a new id there, a new entry
   in `articleItems`, French metadata in `articleTranslations`, and manifest routes.
-- Eleven articles exist, all with French bodies. A new article means its English body in
-  `articleItems`, French metadata in `articleTranslations`, a French body in `articleBodies`, and
-  the manifest routes — not a fallback to the English prose.
-- `body` blocks are `paragraph`, `heading` (level 2 or 3), `list`, and link variants. Inline
-  links are written `[label](url)` inside `text`; never inject raw HTML.
+- Twelve articles exist, all with French bodies. French metadata in `articleTranslations` carries
+  the translated `title`, `description`, `category`, `date` and `imageAlt`, and can override
+  `image` (`image?: string`) for a language-specific card or banner. A new article means its
+  English body in `articleItems`, French metadata in `articleTranslations`, a French body in
+  `articleBodies`, and the manifest routes — not a fallback to the English prose.
+- `body` blocks are `paragraph`, `heading` (level 2 or 3), `list`, `figure` (image, alt, optional
+  caption), `gallery` (`{ type: 'gallery'; images: { image, alt }[]; caption?: string }`, rendered
+  as a horizontally scrollable row of zoomable app screenshots in `WritingPages.tsx` with a
+  focusable strip and a shared caption), and link variants. The prerendered shell keeps a figure's
+  or gallery's caption only. Inline links are written `[label](url)` inside `text`; never inject
+  raw HTML.
 - Every route — canonical, French variant, legacy alias — lives in `src/data/route-manifest.json`
   with its own title and description. Legacy aliases are `noindex, follow` and point at a
   canonical route. `check:routes` fails on a route without content, a content page without a
@@ -84,8 +91,7 @@ refuses a committed `dist/` that differs from that build. Bypass only with
   user, with what it buys and what it locks in.
 - **`VITE_WEB3FORMS_KEY` is public by design** — it ships in the bundle — but it still comes
   from the environment, never from a guess.
-- **Scratch**: `tasks/` is never committed. The two ~120 MB `.mp4` files at the repository root
-  are source material — never open, read or move them; the site references rendered derivatives.
+- **Scratch**: `tasks/` is never committed.
 - **A UI change is verified in a browser, not in your head.** `node scripts/browser-check.mjs
   --serve <url> --expect "<text>" --out /tmp/<name>.png` renders the built page in the Chromium
   already installed on this machine and prints the checks. Paste the command and its `ok`/`FAIL`
@@ -116,4 +122,8 @@ and bilingual copy. Every specialist reads this file first.
 - `CODING_STANDARDS.md` — the rules a reviewer enforces on a diff.
 - `GLOSSARY.md` — the canonical term for each concept, in both languages.
 - `docs/rgaa-audit.md` — what is verified, what is declared partial, what is not covered.
+- `public/files/` — downloadable CVs and internship reports (`cv/`, `reports/`) and audio
+  description files (`audio-description/`); each must be referenced by content, and
+  `docs/rgaa-audit.md` records the accessibility status of each file today (79 compliant,
+  1 non-compliant, 26 not applicable).
 - `src/data/route-manifest.json` — the authoritative list of public routes.
